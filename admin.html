@@ -174,6 +174,19 @@
 </head>
 <body>
 
+<!-- ==================== STEP 0: FIRST-TIME SETUP ==================== -->
+<div id="setupScreen" class="auth-screen" style="display:none">
+    <div class="login-box">
+        <h1>Rhythm Dancers</h1>
+        <div class="mfa-badge"><span>🔑</span> First-Time Setup</div>
+        <p class="subtitle">Welcome! Create your admin password to get started.</p>
+        <input type="password" id="setupPw" placeholder="New password (min 8 chars)" style="width:100%;padding:.85rem 1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#fff;font-size:.95rem;margin-bottom:.75rem;outline:none;">
+        <input type="password" id="setupConfirmPw" placeholder="Confirm password" style="width:100%;padding:.85rem 1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#fff;font-size:.95rem;margin-bottom:.75rem;outline:none;" onkeydown="if(event.key==='Enter')saveSetupPassword()">
+        <div class="login-error" id="setupErr">Passwords do not match.</div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="saveSetupPassword()">Create Password →</button>
+    </div>
+</div>
+
 <!-- ==================== STEP 1: PASSWORD ==================== -->
 <div id="loginScreen" class="auth-screen">
     <div class="login-box">
@@ -498,7 +511,6 @@ async function verifyTOTP(secret, userCode) {
 /* ================================================================
    AUTH
 ================================================================ */
-const DEFAULT_PW = 'rhythmdancers2024';
 let _pendingAuth = false;
 
 async function sha256(str) {
@@ -508,12 +520,26 @@ async function sha256(str) {
 
 function getMFASecret() { return localStorage.getItem('rd_mfa_secret') || null; }
 function isMFAEnabled() { return !!getMFASecret(); }
+function isFirstRun()   { return !localStorage.getItem('rd_admin_pw_hash'); }
 
 function getStoredHash() {
-    const stored = localStorage.getItem('rd_admin_pw_hash');
-    if (stored) return Promise.resolve(stored);
-    // First run: hash the default password and store it
-    return sha256(DEFAULT_PW).then(h => { localStorage.setItem('rd_admin_pw_hash', h); return h; });
+    return Promise.resolve(localStorage.getItem('rd_admin_pw_hash'));
+}
+
+async function saveSetupPassword() {
+    const pw   = document.getElementById('setupPw').value;
+    const conf = document.getElementById('setupConfirmPw').value;
+    const err  = document.getElementById('setupErr');
+    if (pw.length < 8) { err.style.display='block'; err.textContent='Password must be at least 8 characters.'; return; }
+    if (pw !== conf)   { err.style.display='block'; err.textContent='Passwords do not match.'; return; }
+    localStorage.setItem('rd_admin_pw_hash', await sha256(pw));
+    localStorage.removeItem('rd_admin_pw');
+    document.getElementById('setupScreen').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('loginErr').style.display = 'block';
+    document.getElementById('loginErr').style.color = '#81c784';
+    document.getElementById('loginErr').textContent = 'Password created! Please log in.';
+    document.getElementById('pwInput').focus();
 }
 
 function showResetScreen() {
@@ -574,7 +600,7 @@ function backToLoginFromReset() {
 async function login() {
     const pw = document.getElementById('pwInput').value;
     const [inputHash, storedHash] = await Promise.all([sha256(pw), getStoredHash()]);
-    if (inputHash !== storedHash) {
+    if (!storedHash || inputHash !== storedHash) {
         document.getElementById('loginErr').style.display = 'block';
         document.getElementById('loginErr').textContent = 'Incorrect password. Please try again.';
         return;
@@ -787,6 +813,9 @@ if (sessionStorage.getItem('rd_authed') === '1') {
     document.getElementById('adminShell').style.display  = 'block';
     if (isMFAEnabled()) document.getElementById('mfaNavBadge').style.display = 'inline-flex';
     document.addEventListener('DOMContentLoaded', initAdmin);
+} else if (isFirstRun()) {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('setupScreen').style.display = 'flex';
 }
 
 document.addEventListener('DOMContentLoaded', () => {
