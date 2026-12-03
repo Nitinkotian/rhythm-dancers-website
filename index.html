@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhythm Dancers | Bollywood Dance Academy | North Brunswick, NJ</title>
+    <meta name="description" content="Rhythm Dancers — award-winning Bollywood dance academy in North Brunswick, NJ. Founded by Trupti and Araina Kotian. Classes for all ages in Bollywood, Bhangra, Contemporary, Hip Hop &amp; more.">
+    <link rel="canonical" href="https://rhythmnj.com">
+    <meta property="og:type"        content="website">
+    <meta property="og:url"         content="https://rhythmnj.com">
+    <meta property="og:title"       content="Rhythm Dancers | Bollywood Dance Academy | North Brunswick, NJ">
+    <meta property="og:description" content="Award-winning Bollywood dance academy in North Brunswick, NJ. Founded by Trupti and Araina Kotian. Classes for all ages.">
+    <meta property="og:image"       content="https://rhythmnj.com/hero.jpg">
+    <meta name="twitter:card"       content="summary_large_image">
+    <meta name="twitter:url"        content="https://rhythmnj.com">
+    <meta name="twitter:title"      content="Rhythm Dancers | Bollywood Dance Academy | North Brunswick, NJ">
+    <meta name="twitter:description" content="Award-winning Bollywood dance academy in North Brunswick, NJ. Classes for all ages.">
+    <meta name="twitter:image"      content="https://rhythmnj.com/hero.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,600;0,700;1,600;1,700&family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --gold:        #F0A500;
+            --gold-light:  #FFC107;
+            --saffron:     #E8751A;
+            --saffron-lt:  #FF9A3C;
+            --magenta:     #C8165A;
+            --magenta-lt:  #F0226E;
+            --teal:        #00897B;
+            --teal-lt:     #26A69A;
+            --crimson:     #C8165A;
+            --dark:        #0D0520;
+            --dark-2:      #1A0838;
+            --surface:     #FFF7F0;
+            --surface-2:   #FFFCF8;
+            --text-dark:   #1A0A2E;
+            --text-mid:    #5A3868;
+            --text-light:  #FFF0E8;
+            --text-dim:    rgba(255,240,232,.55);
+            --border-dark: rgba(240,165,0,.22);
+            --border-light:#F0DDD5;
+            --radius:      14px;
+            --nav-h:       74px;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--surface-2); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; }
+        p { line-height: 1.85; }
+
+        /* ===== NAV ===== */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+            height: var(--nav-h);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 5%; transition: all .4s;
+        }
+        nav.scrolled {
+            background: rgba(13,5,32,.97);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(240,165,0,.18);
+        }
+        .logo {
+            display: flex; flex-direction: column; line-height: 1; text-decoration: none;
+        }
+        .logo-lockup { display: flex; align-items: flex-end; gap: .15rem; line-height: 1; }
+        .logo-rhythm { font-family: 'Pinyon Script', cursive; font-size: 2.2rem; color: var(--crimson); line-height: .85; }
+        .logo-dancers { font-family: 'Syne', sans-serif; font-weight: 800; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--crimson); line-height: 1; padding-bottom: .32rem; }
+        .logo-sub    { font-size: .52rem; letter-spacing: .22em; text-transform: uppercase; color: rgba(245,239,232,.4); margin-top: .15rem; }
+
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            color: rgba(245,239,232,.75); font-size: .82rem;
+            font-weight: 500; letter-spacing: .07em; text-transform: uppercase;
+            transition: color .2s; padding-bottom: 2px;
+            border-bottom: 1px solid transparent;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold-light); border-bottom-color: var(--gold-light); }
+        .nav-links .nav-admin { color: var(--gold) !important; }
+
+        .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+        .hamburger span { display: block; width: 24px; height: 2px; background: var(--text-light); transition: all .3s; }
+        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .mobile-menu {
+            display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+            background: rgba(13,5,32,.97); backdrop-filter: blur(20px);
+            padding: 2rem 5%; border-bottom: 1px solid rgba(240,165,0,.18); z-index: 199;
+        }
+        .mobile-menu.open { display: block; }
+        .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 1.4rem; }
+        .mobile-menu a { color: var(--text-light); font-size: 1.1rem; display: block; }
+
+        /* ===== PAGE SHELL ===== */
+        .page { display: none; }
+        .page.active { display: block; animation: pageIn .35s ease; }
+        @keyframes pageIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+        /* ===== UTILS ===== */
+        .container { max-width: 1120px; margin: 0 auto; }
+        .section    { padding: 5.5rem 5%; }
+        .eyebrow {
+            display: block; font-size: .72rem; font-weight: 700;
+            letter-spacing: .25em; text-transform: uppercase;
+            color: var(--crimson); margin-bottom: .6rem;
+        }
+        .eyebrow-gold { color: var(--gold); }
+        .section-title { font-family: 'Cormorant Garant', serif; line-height: 1.1; }
+        .section-title-lg  { font-size: clamp(2rem, 4vw, 3rem); }
+        .section-title-xl  { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+        .rule { width: 44px; height: 3px; background: var(--crimson); border-radius: 2px; margin: 1.25rem 0; }
+        .rule-gold { background: var(--gold); }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: .5rem;
+            padding: .85rem 2rem; border-radius: 4px; font-weight: 700;
+            font-size: .82rem; letter-spacing: .08em; text-transform: uppercase;
+            cursor: pointer; border: none; transition: all .25s;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .btn-gold    { background: linear-gradient(135deg, var(--saffron), var(--gold)); color: #fff; }
+        .btn-gold:hover { background: linear-gradient(135deg, var(--saffron-lt), var(--gold-light)); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,117,26,.45); }
+        .btn-crimson { background: linear-gradient(135deg, var(--magenta), var(--saffron)); color: #fff; }
+        .btn-crimson:hover { background: linear-gradient(135deg, var(--magenta-lt), var(--saffron-lt)); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,22,90,.45); }
+        .btn-white   { background: #fff; color: var(--text-dark); }
+        .btn-white:hover { background: var(--surface); transform: translateY(-2px); }
+        .btn-outline-w { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.5); }
+        .btn-outline-w:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+
+        /* ===== FADE-IN ===== */
+        .fi { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+        .fi.v { opacity: 1; transform: none; }
+        .fi.d1 { transition-delay: .1s; } .fi.d2 { transition-delay: .2s; }
+        .fi.d3 { transition-delay: .3s; } .fi.d4 { transition-delay: .4s; }
+
+        /* =============================================
+           HOME — HERO
+           Full-bleed photo background, bold overlay
+        ============================================= */
+        #hero {
+            min-height: 100vh; position: relative;
+            display: flex; flex-direction: column; justify-content: flex-end;
+            overflow: hidden;
+        }
+
+        /* Photo background — swap src with real photo */
+        .hero-bg {
+            position: absolute; inset: 0; overflow: hidden;
+            background: linear-gradient(135deg, #1A0838 0%, #0D0520 35%, #2A0828 65%, #1A0318 100%);
+        }
+        .hero-bg img {
+            position: absolute; inset: 0; z-index: 0;
+            width: 100%; height: 100%; object-fit: cover; object-position: center top;
+        }
+        .hero-bg::after {
+            content: ''; position: absolute; inset: 0; z-index: 1;
+            background:
+                linear-gradient(to bottom, rgba(13,5,32,.55) 0%, rgba(13,5,32,.25) 35%, rgba(13,5,32,.82) 72%, rgba(13,5,32,.99) 100%),
+                linear-gradient(to right, rgba(13,5,32,.7) 0%, rgba(13,5,32,.15) 45%, rgba(13,5,32,.15) 55%, rgba(13,5,32,.55) 100%);
+        }
+
+        /* Animated light streaks for energy */
+        .streak {
+            position: absolute; width: 1px; background: linear-gradient(to bottom, transparent, rgba(232,117,26,.7), transparent);
+            animation: streakFall var(--d,4s) var(--delay,0s) infinite linear;
+            opacity: 0;
+        }
+        .streak:nth-child(2n) { background: linear-gradient(to bottom, transparent, rgba(200,22,90,.6), transparent); }
+        .streak:nth-child(3n) { background: linear-gradient(to bottom, transparent, rgba(240,165,0,.65), transparent); }
+        @keyframes streakFall {
+            0%   { opacity: 0; height: 0;    top: -10%; }
+            10%  { opacity: .8; }
+            90%  { opacity: .5; }
+            100% { opacity: 0; height: 200px; top: 110%; }
+        }
+
+        .hero-content {
+            position: relative; z-index: 2;
+            padding: 0 5% 5rem; max-width: 1120px; margin: 0 auto; width: 100%;
+        }
+        .hero-kicker {
+            display: inline-flex; align-items: center; gap: .75rem;
+            font-size: .72rem; letter-spacing: .28em; text-transform: uppercase;
+            color: var(--gold); font-weight: 700; margin-bottom: 1.5rem;
+        }
+        .hero-kicker::before { content:''; display:block; width:28px; height:1px; background:var(--gold); }
+
+        .hero-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(3.8rem, 10vw, 8rem);
+            font-weight: 800; line-height: .92;
+            color: #fff; margin-bottom: .5rem;
+            letter-spacing: -.02em;
+        }
+        .hero-title .script {
+            font-family: 'Cormorant Garant', serif;
+            color: var(--gold-light);
+            font-size: .58em; display: block; font-weight: 600;
+            font-style: italic; letter-spacing: .01em;
+        }
+        .hero-desc {
+            color: rgba(245,239,232,.8); font-size: 1.05rem;
+            max-width: 480px; margin: 1.5rem 0 2.5rem;
+        }
+        .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        /* Hero bottom bar */
+        .hero-bar {
+            position: relative; z-index: 2;
+            background: linear-gradient(90deg, var(--saffron) 0%, var(--magenta) 50%, var(--saffron) 100%);
+            background-size: 200% 100%;
+            animation: barShift 6s ease-in-out infinite alternate;
+            display: flex; align-items: center; gap: 0;
+        }
+        @keyframes barShift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+        .hero-bar-item {
+            flex: 1; padding: 1.25rem 2rem;
+            display: flex; align-items: center; gap: .75rem;
+            border-right: 1px solid rgba(255,255,255,.18);
+            cursor: pointer; transition: background .2s;
+        }
+        .hero-bar-item:hover { background: rgba(255,255,255,.12); }
+        .hero-bar-item:last-child { border-right: none; }
+        .bar-icon { font-size: 1.4rem; flex-shrink: 0; }
+        .bar-label { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.65); }
+        .bar-value { font-size: .95rem; font-weight: 700; color: #fff; }
+
+        /* ===== PHOTO PLACEHOLDER INSTRUCTION ===== */
+        .photo-tip {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+            text-align: center; color: rgba(245,239,232,.25); pointer-events: none; z-index: 1;
+        }
+        .photo-tip .big { font-size: 4rem; display: block; margin-bottom: .5rem; }
+        .photo-tip p { font-size: .8rem; letter-spacing: .1em; }
+
+        /* =============================================
+           DANCE STYLES SECTION
+        ============================================= */
+        .styles-section {
+            background: var(--dark); padding: 5.5rem 5%; position: relative;
+            background-image:
+                radial-gradient(circle, rgba(232,117,26,.07) 1px, transparent 1px),
+                radial-gradient(circle, rgba(200,22,90,.05) 1px, transparent 1px);
+            background-size: 40px 40px, 80px 80px;
+            background-position: 0 0, 20px 20px;
+        }
+        .styles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto auto;
+            gap: 1.25rem;
+        }
+        .style-card {
+            position: relative; overflow: hidden;
+            border-radius: 10px; cursor: pointer;
+            aspect-ratio: 4/3;
+            background: var(--dark-2);
+        }
+        .style-card:nth-child(1) { grid-column: span 2; aspect-ratio: unset; min-height: 320px; }
+        .style-card:nth-child(6) { grid-column: span 2; aspect-ratio: unset; min-height: 260px; }
+
+        .style-photo {
+            position: absolute; inset: 0;
+            background-size: cover; background-position: center;
+            transition: transform .6s ease;
+        }
+        .style-card:hover .style-photo { transform: scale(1.07); }
+
+        /* Overlay gradient */
+        .style-card::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top,
+                rgba(13,5,32,.95) 0%,
+                rgba(13,5,32,.45) 50%,
+                rgba(13,5,32,.08) 100%);
+            transition: background .4s;
+        }
+        .style-card:hover::after {
+            background: linear-gradient(to top,
+                rgba(13,5,32,.98) 0%,
+                rgba(26,8,56,.65) 55%,
+                rgba(200,22,90,.18) 100%);
+        }
+
+        .style-info {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 1.5rem 1.75rem; z-index: 2;
+        }
+        .style-tag {
+            display: inline-block; font-size: .65rem; font-weight: 700;
+            letter-spacing: .18em; text-transform: uppercase;
+            color: var(--gold); margin-bottom: .4rem;
+        }
+        .style-name {
+            font-family: 'Cormorant Garant', serif;
+            font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+            font-weight: 700; color: #fff; line-height: 1.1;
+        }
+        .style-desc {
+            font-size: .8rem; color: rgba(245,239,232,.65);
+            margin-top: .35rem; max-height: 0; overflow: hidden;
+            transition: max-height .4s ease, opacity .4s;
+            opacity: 0;
+        }
+        .style-card:hover .style-desc { max-height: 60px; opacity: 1; }
+
+        /* =============================================
+           STATS BAR (dark, full-bleed)
+        ============================================= */
+        .stats-section {
+            background: linear-gradient(135deg, #1A0838 0%, #2A0828 50%, #1A0520 100%);
+            padding: 4rem 5%; position: relative; overflow: hidden;
+        }
+        .stats-section::before {
+            content: ''; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(ellipse at 50% 50%, rgba(232,117,26,.08) 0%, transparent 65%);
+        }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap: 2.5rem; text-align: center; position: relative; }
+        .stat-num {
+            font-family: 'Syne', sans-serif;
+            font-size: 3.5rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--saffron-lt), var(--gold-light));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            line-height: 1; display: block;
+        }
+        .stat-icon { font-size: 2rem; display: block; margin-bottom: .5rem; }
+        .stat-label { font-size: .72rem; color: rgba(245,239,232,.5); letter-spacing: .14em; text-transform: uppercase; margin-top: .4rem; }
+
+        /* =============================================
+           ABOUT STRIP (split — dark photo left, text right)
+        ============================================= */
+        .about-strip {
+            display: grid; grid-template-columns: 400px 1fr; gap: 5rem; align-items: center; min-height: unset; padding: 5rem 0;
+        }
+        .about-photo {
+            aspect-ratio: 3/4; border-radius: var(--radius);
+            background: linear-gradient(135deg, #2A0838, #0D0520, #1A0828);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 5rem; color: rgba(232,117,26,.25); position: relative;
+            overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.15);
+        }
+        .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; border-radius: var(--radius); }
+        .about-photo-tip {
+            position: absolute; text-align: center; color: rgba(212,160,23,.3); pointer-events: none;
+        }
+        .about-photo-tip .big { font-size: 3.5rem; display: block; }
+        .about-photo-tip p { font-size: .75rem; letter-spacing: .1em; }
+        .about-text {
+            background: var(--dark); padding: 5rem;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .about-text p { color: rgba(245,239,232,.7); margin-bottom: 1rem; }
+
+        /* =============================================
+           TESTIMONIALS
+        ============================================= */
+        .testi-section { background: var(--surface); }
+        .testi-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 1.5rem; }
+        .testi-card {
+            background: var(--surface-2); border-radius: var(--radius);
+            padding: 2rem; border: 1px solid var(--border-light);
+            box-shadow: 0 2px 12px rgba(0,0,0,.06);
+            transition: transform .3s, box-shadow .3s;
+        }
+        .testi-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+        .stars { color: var(--gold); font-size: .9rem; margin-bottom: 1rem; }
+        .testi-card blockquote { font-style: italic; color: var(--text-mid); font-size: .95rem; margin-bottom: 1.4rem; line-height: 1.8; }
+        .testi-author { font-size: .82rem; font-weight: 700; color: var(--crimson); }
+
+        /* =============================================
+           CLASSES SCHEDULE (light)
+        ============================================= */
+        .schedule-section { background: var(--surface-2); }
+        .schedule-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 1.5rem; }
+        .schedule-card {
+            border-radius: var(--radius); overflow: hidden;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 2px 10px rgba(0,0,0,.06);
+            transition: transform .3s, box-shadow .3s;
+        }
+        .schedule-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+        .schedule-header { background: linear-gradient(135deg, #1A0838, #2A0828); padding: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+        .schedule-icon { font-size: 2rem; }
+        .schedule-name { font-weight: 700; color: #fff; font-size: 1.05rem; }
+        .schedule-level { font-size: .72rem; color: var(--gold); letter-spacing: .12em; text-transform: uppercase; }
+        .schedule-body { background: var(--surface-2); padding: 1.25rem 1.5rem; }
+        .schedule-body p { font-size: .85rem; color: var(--text-mid); }
+        .schedule-tag {
+            display: inline-block; margin-top: .75rem; padding: .3rem .85rem;
+            border-radius: 100px; font-size: .7rem; font-weight: 700;
+            letter-spacing: .08em; text-transform: uppercase;
+            background: rgba(196,30,58,.1); color: var(--crimson);
+        }
+
+        /* =============================================
+           CTA BANNER (full-bleed dark)
+        ============================================= */
+        .cta-banner {
+            background: linear-gradient(135deg, #1A0838 0%, #2A0828 40%, #1A0520 70%, #0D0520 100%);
+            padding: 6rem 5%; text-align: center; position: relative; overflow: hidden;
+        }
+        .cta-banner::before {
+            content: ''; position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 50%, rgba(200,22,90,.12) 0%, transparent 55%),
+                radial-gradient(ellipse at 70% 50%, rgba(232,117,26,.1) 0%, transparent 55%);
+        }
+        .cta-banner .container { position: relative; z-index: 1; }
+        .cta-title { font-family: 'Syne', sans-serif; font-size: clamp(2rem,5vw,3.5rem); font-weight: 800; color: #fff; margin-bottom: .5rem; letter-spacing: -.02em; }
+        .cta-script { font-family: 'Cormorant Garant', serif; color: var(--gold-light); font-size: 1.15em; font-style: italic; font-weight: 600; }
+        .cta-banner p { color: rgba(245,239,232,.65); max-width: 480px; margin: 1rem auto 2.5rem; }
+        .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+        /* =============================================
+           ABOUT PAGE
+        ============================================= */
+        .page-banner {
+            background: linear-gradient(135deg, #1A0838 0%, #2A0828 50%, #0D0520 100%);
+            padding: calc(var(--nav-h) + 4rem) 5% 4rem;
+            position: relative; overflow: hidden;
+        }
+        .page-banner::before {
+            content: ''; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(ellipse at 80% 50%, rgba(232,117,26,.1) 0%, transparent 60%),
+                        radial-gradient(ellipse at 20% 80%, rgba(200,22,90,.08) 0%, transparent 50%);
+        }
+        .page-banner::after {
+            content: ''; position: absolute; right: -5%; top: -20%;
+            width: 500px; height: 500px; border-radius: 50%;
+            border: 1px solid var(--border-dark);
+            pointer-events: none;
+        }
+        .page-banner h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.5rem,6vw,5rem); font-weight: 800; color: #fff; letter-spacing: -.02em; }
+        .page-banner h1 em { color: var(--gold-light); font-style: italic; }
+
+        .director-section { background: var(--surface-2); }
+        .director-grid { display: grid; grid-template-columns: 400px 1fr; gap: 5rem; align-items: start; }
+        .director-photo {
+            aspect-ratio: 3/4; border-radius: var(--radius);
+            background: linear-gradient(135deg, #2A0838, #0D0520, #1A0828);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: rgba(212,160,23,.3); gap: .75rem; overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0,0,0,.15);
+        }
+        .director-photo .big { font-size: 4rem; }
+        .director-photo p { font-size: .78rem; letter-spacing: .1em; text-align: center; padding: 0 1.5rem; }
+        .director-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+        .bio-text { color: var(--text-mid); margin-bottom: 1.2rem; }
+
+        .school-bio-section { background: var(--dark); }
+        .school-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+        .school-grid p { color: rgba(245,239,232,.65); margin-bottom: 1rem; }
+        .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .value-card {
+            background: rgba(255,255,255,.04); border: 1px solid var(--border-dark);
+            border-radius: var(--radius); padding: 1.5rem; text-align: center;
+            transition: border-color .3s, transform .3s;
+        }
+        .value-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+        .value-icon { font-size: 2rem; margin-bottom: .5rem; display: block; }
+        .value-label { font-size: .85rem; font-weight: 700; color: #fff; }
+
+        /* =============================================
+           EVENTS PAGE
+        ============================================= */
+        .events-section { background: var(--surface-2); }
+        .events-list { display: flex; flex-direction: column; gap: 1.25rem; }
+        .event-card {
+            background: var(--surface-2); border: 1px solid var(--border-light);
+            border-radius: var(--radius); padding: 1.75rem 2rem;
+            display: grid; grid-template-columns: auto 1fr auto;
+            gap: 2rem; align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,.05);
+            transition: box-shadow .3s, transform .3s, border-color .3s;
+        }
+        .event-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,.1); transform: translateX(4px); border-color: var(--gold); }
+        .event-date { text-align: center; border-right: 2px solid var(--border-light); padding-right: 2rem; min-width: 64px; }
+        .event-month { font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .18em; color: var(--crimson); }
+        .event-day { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; color: var(--text-dark); line-height: 1; }
+        .event-name { font-size: 1.1rem; font-weight: 700; color: var(--text-dark); margin-bottom: .25rem; }
+        .event-place { font-size: .83rem; color: var(--text-mid); }
+        .event-desc-text { font-size: .83rem; color: var(--text-mid); margin-top: .35rem; }
+        .del-btn { background: none; border: 1px solid var(--border-light); color: var(--text-mid); cursor: pointer; border-radius: 6px; padding: .4rem .8rem; font-size: .75rem; transition: all .2s; font-family: 'Inter', sans-serif; }
+        .del-btn:hover { background: #fde8e8; border-color: var(--crimson); color: var(--crimson); }
+
+        /* =============================================
+           GALLERY PAGE
+        ============================================= */
+        .gallery-section { background: var(--surface); }
+        .social-feed-placeholder { background: rgba(255,255,255,.04); border: 1px dashed rgba(255,255,255,.15); border-radius: var(--radius); padding: 3rem 2rem; text-align: center; }
+        .sfp-inner { max-width: 480px; margin: 0 auto; }
+        .sfp-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .sfp-inner h3 { font-family: 'Cormorant Garant', serif; font-size: 1.8rem; color: #fff; margin-bottom: .75rem; }
+        .sfp-inner p { color: rgba(255,255,255,.55); font-size: .9rem; line-height: 1.7; }
+
+        .gallery-tabs { display: flex; gap: 0; margin-bottom: 2rem; border-bottom: 2px solid var(--border-light); }
+        .g-tab {
+            padding: .75rem 2rem; font-size: .8rem; font-weight: 700;
+            letter-spacing: .1em; text-transform: uppercase;
+            background: none; border: none; color: var(--text-mid);
+            border-bottom: 2px solid transparent; margin-bottom: -2px;
+            cursor: pointer; transition: all .2s; font-family: 'DM Sans', sans-serif;
+        }
+        .g-tab.active { color: var(--crimson); border-bottom-color: var(--crimson); }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(300px,1fr)); gap: 1.5rem; }
+        .g-item {
+            border-radius: var(--radius); overflow: hidden;
+            aspect-ratio: 16/10; background: var(--surface-2);
+            border: 1px solid var(--border-light); position: relative;
+            box-shadow: 0 2px 10px rgba(0,0,0,.06);
+            transition: transform .3s, box-shadow .3s; cursor: pointer;
+        }
+        .g-item:hover { transform: scale(1.02); box-shadow: 0 12px 32px rgba(0,0,0,.14); }
+        .g-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .g-item iframe { width: 100%; height: 100%; border: none; display: block; }
+        .g-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--border-light); gap: .5rem; font-size: .8rem; }
+        .g-delete {
+            position: absolute; top: .5rem; right: .5rem; z-index: 5;
+            background: rgba(0,0,0,.65); border: none; color: #fff;
+            border-radius: 4px; padding: .3rem .65rem; font-size: .72rem;
+            cursor: pointer; display: none; transition: background .2s;
+        }
+        .g-item:hover .g-delete { display: block; }
+        .g-delete:hover { background: rgba(196,30,58,.85); }
+        .g-caption {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: .6rem .85rem;
+            background: linear-gradient(transparent, rgba(0,0,0,.65));
+            font-size: .75rem; color: #fff; opacity: 0; transition: opacity .2s;
+        }
+        .g-item:hover .g-caption { opacity: 1; }
+
+        /* =============================================
+           CONTACT PAGE
+        ============================================= */
+        .contact-section { background: var(--surface-2); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; }
+        .contact-items { display: flex; flex-direction: column; gap: 2rem; }
+        .contact-row { display: flex; gap: 1.25rem; align-items: flex-start; }
+        .c-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .c-label { font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--crimson); margin-bottom: .2rem; }
+        .c-val { color: var(--text-dark); font-size: .95rem; }
+        .c-val a { color: var(--text-dark); transition: color .2s; }
+        .c-val a:hover { color: var(--crimson); }
+
+        .contact-form { display: flex; flex-direction: column; gap: 1.1rem; }
+        .map-wrap { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border-light); margin-top: 3rem; height: 300px; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+        .map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
+        /* SOCIAL PILLS */
+        .social-row { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
+        .social-pill {
+            display: inline-flex; align-items: center; gap: .45rem;
+            padding: .55rem 1.2rem; border-radius: 100px;
+            border: 1.5px solid var(--border-light); color: var(--text-mid);
+            font-size: .8rem; font-weight: 600; transition: all .2s;
+            background: var(--surface-2);
+        }
+        .social-pill:hover { border-color: var(--crimson); color: var(--crimson); background: rgba(196,30,58,.05); }
+
+        /* FORM INPUTS */
+        .fg label { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--text-mid); margin-bottom: .4rem; }
+        .fg input, .fg textarea, .fg select {
+            width: 100%; background: var(--surface-2); border: 1.5px solid var(--border-light);
+            border-radius: 8px; padding: .75rem 1rem; color: var(--text-dark);
+            font-family: 'Inter', sans-serif; font-size: .92rem; outline: none;
+            transition: border-color .2s;
+        }
+        .fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--crimson); }
+        .fg textarea { resize: vertical; min-height: 130px; }
+
+        /* =============================================
+           INSTAGRAM SECTION
+        ============================================= */
+        .insta-section {
+            background: var(--dark);
+            padding: 5.5rem 5%;
+            text-align: center;
+        }
+        .insta-handle {
+            display: inline-flex; align-items: center; gap: .6rem;
+            font-size: 1.1rem; font-weight: 700; color: var(--gold-light);
+            margin-bottom: .5rem; letter-spacing: .02em;
+        }
+        .insta-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 4px;
+            margin: 2.5rem auto;
+            max-width: 900px;
+        }
+        .insta-tile {
+            aspect-ratio: 1;
+            background: var(--dark-2);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform .25s, opacity .25s;
+        }
+        .insta-tile:hover { transform: scale(1.04); opacity: .85; }
+        .insta-tile-inner {
+            width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            background: linear-gradient(135deg, #1A0510, #2A0A18);
+            color: rgba(212,160,23,.18);
+        }
+        /* Gradient shimmer on tiles */
+        .insta-tile::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(212,160,23,.06), rgba(196,30,58,.06));
+            opacity: 0; transition: opacity .25s;
+        }
+        .insta-tile:hover::after { opacity: 1; }
+        .insta-cta-row {
+            display: flex; align-items: center; justify-content: center;
+            gap: 1.5rem; flex-wrap: wrap; margin-top: 1rem;
+        }
+        .insta-follow-btn {
+            display: inline-flex; align-items: center; gap: .6rem;
+            padding: .9rem 2.2rem; border-radius: 100px;
+            background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+            color: #fff; font-weight: 700; font-size: .9rem;
+            letter-spacing: .04em; transition: all .25s;
+            box-shadow: 0 4px 20px rgba(253,29,29,.3);
+        }
+        .insta-follow-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(253,29,29,.4); }
+        .insta-note { font-size: .8rem; color: rgba(245,239,232,.35); margin-top: 1.5rem; }
+
+        /* ===== FOOTER ===== */
+        footer { background: var(--dark); padding: 4rem 5% 2rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; max-width: 1120px; margin: 0 auto 2rem; }
+        .footer-logo-lockup { display: flex; align-items: flex-end; gap: .15rem; line-height: 1; }
+        .footer-logo-rhythm { font-family: 'Pinyon Script', cursive; font-size: 2.6rem; color: var(--crimson); line-height: .85; }
+        .footer-logo-dancers { font-family: 'Syne', sans-serif; font-weight: 800; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--crimson); padding-bottom: .38rem; }
+        .footer-sub { font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(245,239,232,.35); margin-top: -.2rem; }
+        .footer-desc { font-size: .82rem; color: rgba(245,239,232,.5); max-width: 280px; margin-top: .75rem; }
+        .footer-heading { font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: .9rem; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+        .footer-links a { color: rgba(245,239,232,.5); font-size: .82rem; transition: color .2s; }
+        .footer-links a:hover { color: var(--gold-light); }
+        .footer-bottom { border-top: 1px solid rgba(245,239,232,.08); padding-top: 1.5rem; display: flex; justify-content: space-between; font-size: .75rem; color: rgba(245,239,232,.3); max-width: 1120px; margin: 0 auto; }
+
+        /* ===== MODAL ===== */
+        .overlay { display: none; position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,.6); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 1rem; }
+        .overlay.open { display: flex; }
+        .modal { background: var(--surface-2); border-radius: var(--radius); padding: 2.5rem; max-width: 480px; width: 100%; display: flex; flex-direction: column; gap: 1.2rem; box-shadow: 0 24px 60px rgba(0,0,0,.25); }
+        .modal h3 { font-family: 'Cormorant Garant', serif; font-size: 1.5rem; font-weight: 700; color: var(--text-dark); }
+        .modal-actions { display: flex; gap: 1rem; justify-content: flex-end; margin-top: .5rem; }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox { display: none; position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,.95); align-items: center; justify-content: center; }
+        .lightbox.open { display: flex; }
+        .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 8px; }
+        .lb-close { position: absolute; top: 1.5rem; right: 2rem; background: none; border: none; color: #fff; font-size: 2.5rem; cursor: pointer; line-height: 1; }
+
+        /* ===== EMPTY STATE ===== */
+        .empty { text-align: center; padding: 4rem 2rem; border: 2px dashed var(--border-light); border-radius: var(--radius); grid-column: 1/-1; }
+        .empty .icon { font-size: 3rem; display: block; margin-bottom: .75rem; }
+        .empty p { color: var(--text-mid); margin-bottom: 1.5rem; }
+
+        /* ===== TOAST ===== */
+        .toast { position: fixed; bottom: 2rem; right: 2rem; z-index: 500; background: var(--dark); color: #fff; padding: .9rem 1.5rem; border-radius: 8px; font-size: .86rem; font-weight: 600; transform: translateY(60px); opacity: 0; transition: all .3s; pointer-events: none; border: 1px solid var(--gold); }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .about-strip { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0; }
+            .about-photo { aspect-ratio: 4/3; max-width: 340px; }
+            .about-text { padding: 3rem 5%; }
+            .director-grid { grid-template-columns: 1fr; }
+            .director-photo { max-width: 340px; }
+            .school-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 580px) {
+            .hero-title { font-size: clamp(3rem, 14vw, 5rem); }
+            .hero-bar { flex-direction: column; }
+            .hero-bar-item { border-right: none; border-bottom: 1px solid rgba(10,6,8,.15); }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: .4rem; text-align: center; }
+            .event-card { grid-template-columns: auto 1fr; }
+            .del-btn { grid-column: 2; justify-self: end; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .streak, .fi { animation: none; }
+            .fi { opacity: 1; transform: none; transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<nav id="nav">
+    <a href="#" onclick="go('home');return false" class="logo">
+        <div class="logo-lockup">
+            <span class="logo-rhythm">Rhythm</span>
+            <span class="logo-dancers">Dancers</span>
+        </div>
+        <span class="logo-sub">Dance Academy · Est. 2014</span>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#" onclick="go('home');return false"    data-p="home">Home</a></li>
+        <li><a href="#" onclick="go('about');return false"   data-p="about">About</a></li>
+        <li><a href="#" onclick="go('events');return false"  data-p="events">Events</a></li>
+        <li><a href="#" onclick="go('gallery');return false" data-p="gallery">Gallery</a></li>
+        <li><a href="#" onclick="go('contact');return false" data-p="contact">Contact</a></li>
+        <li><a href="admin.html" class="nav-admin">Admin ↗</a></li>
+    </ul>
+    <button class="hamburger" id="hbg" onclick="toggleNav()" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+<div class="mobile-menu" id="mmenu">
+    <ul>
+        <li><a href="#" onclick="go('home');closeNav()">Home</a></li>
+        <li><a href="#" onclick="go('about');closeNav()">About</a></li>
+        <li><a href="#" onclick="go('events');closeNav()">Events</a></li>
+        <li><a href="#" onclick="go('gallery');closeNav()">Gallery</a></li>
+        <li><a href="#" onclick="go('contact');closeNav()">Contact</a></li>
+        <li><a href="admin.html">Admin Panel ↗</a></li>
+    </ul>
+</div>
+
+<!-- ==================== HOME ==================== -->
+<div id="p-home" class="page active">
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-bg" id="heroBg">
+            <img src="hero.jpg" alt="Rhythm Dancers ensemble" fetchpriority="high">
+        </div>
+        <div id="streaks"></div>
+
+        <div class="hero-content">
+            <div class="hero-kicker">North Brunswick, NJ · Est. 2014</div>
+            <h1 class="hero-title">
+                <span class="script">lose yourself to</span>
+                Dance!
+            </h1>
+            <p class="hero-desc">Under the visionary guidance of Trupti and Araina Kotian — 10+ years of award-winning Bollywood, folk, contemporary, and classical dance across New Jersey.</p>
+            <div class="hero-cta">
+                <a href="#" class="btn btn-gold" onclick="go('contact');return false">Join a Class</a>
+                <a href="#" class="btn btn-outline-w" onclick="go('gallery');return false">Watch Us Dance</a>
+            </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="hero-bar">
+            <div class="hero-bar-item" onclick="go('about')">
+                <div class="bar-icon">🏆</div>
+                <div><div class="bar-label">Achievement</div><div class="bar-value">Disney Diwali Dance Fest</div></div>
+            </div>
+            <div class="hero-bar-item" onclick="go('about')">
+                <div class="bar-icon">📅</div>
+                <div><div class="bar-label">Founded</div><div class="bar-value">Since 2014</div></div>
+            </div>
+            <div class="hero-bar-item" onclick="go('contact')">
+                <div class="bar-icon">📍</div>
+                <div><div class="bar-label">Location</div><div class="bar-value">North Brunswick, NJ</div></div>
+            </div>
+            <div class="hero-bar-item" onclick="go('contact')">
+                <div class="bar-icon">📞</div>
+                <div><div class="bar-label">Call Us</div><div class="bar-value">215-285-0825</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DANCE STYLES -->
+    <section class="section styles-section">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:3rem">
+                <span class="eyebrow fi">What We Teach</span>
+                <h2 class="section-title section-title-xl fi d1">Dance Styles We Offer</h2>
+                <div class="rule fi d2" style="margin:1.25rem auto"></div>
+            </div>
+            <div class="styles-grid">
+                <div class="style-card fi">
+                    <div class="style-photo" style="background-image:url('https://images.unsplash.com/photo-1547153760-18fc86324498?w=900&h=500&fit=crop&auto=format')"></div>
+                    <div class="style-info">
+                        <span class="style-tag">Signature Style</span>
+                        <div class="style-name">Freestyle Bollywood</div>
+                        <div class="style-desc">Vibrant, expressive movement rooted in Indian cinema — the heart of what we do.</div>
+                    </div>
+                </div>
+                <div class="style-card fi d1">
+                    <div class="style-photo" style="background-image:url('https://images.unsplash.com/photo-1561049501-e1f96bdd98fd?w=600&h=450&fit=crop&auto=format')"></div>
+                    <div class="style-info">
+                        <span class="style-tag">Regional Traditions</span>
+                        <div class="style-name">Folk Dance</div>
+                        <div class="style-desc">Bhangra, Garba &amp; beyond.</div>
+                    </div>
+                </div>
+                <div class="style-card fi d2">
+                    <div class="style-photo" style="background-image:url('https://images.unsplash.com/photo-1606902965551-dce093cda6e7?w=600&h=450&fit=crop&auto=format')"></div>
+                    <div class="style-info">
+                        <span class="style-tag">Fluid Movement</span>
+                        <div class="style-name">Contemporary</div>
+                        <div class="style-desc">East meets west in expressive motion.</div>
+                    </div>
+                </div>
+                <div class="style-card fi d1">
+                    <div class="style-photo" style="background-image:url('https://images.unsplash.com/photo-1535525153412-5a42439a210d?w=600&h=450&fit=crop&auto=format')"></div>
+                    <div class="style-info">
+                        <span class="style-tag">Street Style</span>
+                        <div class="style-name">Hip Hop</div>
+                        <div class="style-desc">Authentic energy, rhythm, and freestyle.</div>
+                    </div>
+                </div>
+                <div class="style-card fi d2">
+                    <div class="style-photo" style="background-image:url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&h=450&fit=crop&auto=format')"></div>
+                    <div class="style-info">
+                        <span class="style-tag">Cinema Dance</span>
+                        <div class="style-name">Tollywood</div>
+                        <div class="style-desc">Bold Telugu cinema choreography.</div>
+                    </div>
+                </div>
+                <div class="style-card fi d3">
+                    <div class="style-photo" style="background-image:url('https://images.unsplash.com/photo-1545128485-c400e7702796?w=900&h=400&fit=crop&auto=format')"></div>
+                    <div class="style-info">
+                        <span class="style-tag">Classical Roots</span>
+                        <div class="style-name">Semi-Classical</div>
+                        <div class="style-desc">Bharatnatyam traditions blended with contemporary performance.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT STRIP -->
+    <section class="section" style="background:var(--surface-2);">
+    <div class="container"><div class="about-strip">
+        <div class="about-photo" style="overflow:hidden;">
+            <img src="about.jpg" alt="Trupti and Araina Kotian at Carnegie Hall" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;border-radius:var(--radius);">
+            <svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" style="display:none;width:100%;height:100%;position:absolute;inset:0;opacity:.9">
+                <!-- Mandala ring -->
+                <circle cx="200" cy="240" r="170" fill="none" stroke="rgba(240,165,0,.12)" stroke-width="1"/>
+                <circle cx="200" cy="240" r="145" fill="none" stroke="rgba(200,22,90,.1)" stroke-width="1" stroke-dasharray="8 6"/>
+                <circle cx="200" cy="240" r="120" fill="none" stroke="rgba(232,117,26,.08)" stroke-width="1"/>
+                <!-- Petal pattern -->
+                <g stroke="rgba(240,165,0,.18)" stroke-width="1" fill="none">
+                    <ellipse cx="200" cy="110" rx="18" ry="50" transform="rotate(0 200 240)"/>
+                    <ellipse cx="200" cy="110" rx="18" ry="50" transform="rotate(30 200 240)"/>
+                    <ellipse cx="200" cy="110" rx="18" ry="50" transform="rotate(60 200 240)"/>
+                    <ellipse cx="200" cy="110" rx="18" ry="50" transform="rotate(90 200 240)"/>
+                    <ellipse cx="200" cy="110" rx="18" ry="50" transform="rotate(120 200 240)"/>
+                    <ellipse cx="200" cy="110" rx="18" ry="50" transform="rotate(150 200 240)"/>
+                    <ellipse cx="200" cy="110" rx="18" ry="50" transform="rotate(180 200 240)"/>
+                    <ellipse cx="200" cy="110" rx="18" ry="50" transform="rotate(210 200 240)"/>
+                    <ellipse cx="200" cy="110" rx="18" ry="50" transform="rotate(240 200 240)"/>
+                    <ellipse cx="200" cy="110" rx="18" ry="50" transform="rotate(270 200 240)"/>
+                    <ellipse cx="200" cy="110" rx="18" ry="50" transform="rotate(300 200 240)"/>
+                    <ellipse cx="200" cy="110" rx="18" ry="50" transform="rotate(330 200 240)"/>
+                </g>
+                <!-- Dancer silhouette — Bharatanatyam pose -->
+                <g fill="rgba(240,165,0,.55)" transform="translate(200,240) scale(1)">
+                    <!-- head -->
+                    <ellipse cx="0" cy="-155" rx="18" ry="21"/>
+                    <!-- hair bun -->
+                    <circle cx="0" cy="-175" r="9" fill="rgba(200,22,90,.6)"/>
+                    <!-- body -->
+                    <path d="M-12,-134 Q-20,-80 -18,-40 Q0,-20 18,-40 Q20,-80 12,-134 Z" fill="rgba(240,165,0,.5)"/>
+                    <!-- extended right arm up -->
+                    <path d="M12,-120 Q50,-100 75,-65" stroke="rgba(240,165,0,.55)" stroke-width="8" stroke-linecap="round" fill="none"/>
+                    <!-- right hand gesture (mudra) -->
+                    <circle cx="77" cy="-62" r="7" fill="rgba(200,22,90,.65)"/>
+                    <!-- left arm out to side -->
+                    <path d="M-12,-115 Q-48,-95 -70,-75" stroke="rgba(240,165,0,.55)" stroke-width="8" stroke-linecap="round" fill="none"/>
+                    <!-- left hand mudra -->
+                    <circle cx="-72" cy="-72" r="7" fill="rgba(200,22,90,.65)"/>
+                    <!-- skirt/lehenga — wide -->
+                    <path d="M-18,-40 Q-60,20 -55,85 Q0,100 55,85 Q60,20 18,-40 Z" fill="rgba(200,22,90,.35)"/>
+                    <!-- skirt detail lines -->
+                    <path d="M0,-38 Q-10,30 -20,85" stroke="rgba(240,165,0,.25)" stroke-width="1.5" fill="none"/>
+                    <path d="M0,-38 Q10,30 20,85" stroke="rgba(240,165,0,.25)" stroke-width="1.5" fill="none"/>
+                    <!-- right leg (bent at knee — classical pose) -->
+                    <path d="M15,85 Q25,110 10,130" stroke="rgba(240,165,0,.5)" stroke-width="7" stroke-linecap="round" fill="none"/>
+                    <!-- left leg straight -->
+                    <path d="M-15,85 Q-18,110 -12,135" stroke="rgba(240,165,0,.5)" stroke-width="7" stroke-linecap="round" fill="none"/>
+                    <!-- ghungroo dots at ankles -->
+                    <circle cx="10" cy="133" r="5" fill="rgba(240,165,0,.8)"/>
+                    <circle cx="-12" cy="137" r="5" fill="rgba(240,165,0,.8)"/>
+                    <circle cx="5" cy="138" r="3" fill="rgba(200,22,90,.7)"/>
+                    <circle cx="-17" cy="142" r="3" fill="rgba(200,22,90,.7)"/>
+                </g>
+                <!-- Dot accents around mandala -->
+                <g fill="rgba(240,165,0,.3)">
+                    <circle cx="200" cy="72" r="3"/><circle cx="310" cy="130" r="2.5"/><circle cx="352" cy="240" r="3"/>
+                    <circle cx="310" cy="352" r="2.5"/><circle cx="200" cy="408" r="3"/><circle cx="90" cy="352" r="2.5"/>
+                    <circle cx="48" cy="240" r="3"/><circle cx="90" cy="130" r="2.5"/>
+                </g>
+                <!-- Corner ornamental dots -->
+                <circle cx="60" cy="60" r="4" fill="rgba(200,22,90,.25)"/>
+                <circle cx="340" cy="60" r="4" fill="rgba(200,22,90,.25)"/>
+                <circle cx="60" cy="460" r="4" fill="rgba(232,117,26,.25)"/>
+                <circle cx="340" cy="460" r="4" fill="rgba(232,117,26,.25)"/>
+            </svg>
+        </div>
+        <div class="about-text">
+            <span class="eyebrow eyebrow-gold fi">Meet the Director</span>
+            <h2 class="section-title section-title-lg fi d1" style="color:#fff">Trupti &amp; Araina Kotian</h2>
+            <div class="rule rule-gold fi d2"></div>
+            <p class="fi d2">With over 10 years of professional experience, Trupti and Araina have cultivated a team of award-winning dancers proficient in diverse styles — from classical Bharatnatyam to energetic Bollywood, Bhangra, and contemporary.</p>
+            <p class="fi d3">Her students have graced national stages, including the prestigious Disney Diwali Dance Fest. She fosters a nurturing environment that transforms passion into artistic expression.</p>
+            <a href="#" class="btn btn-gold fi d3" style="margin-top:1.5rem;align-self:flex-start" onclick="go('about');return false">Full Story</a>
+        </div>
+    </div></div></section>
+
+    <!-- STATS -->
+    <div class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="fi"><span class="stat-icon">🎓</span><span class="stat-num" data-target="10">0</span>+<div class="stat-label">Years of Excellence</div></div>
+                <div class="fi d1"><span class="stat-icon">💃</span><span class="stat-num" data-target="6">0</span><div class="stat-label">Dance Styles</div></div>
+                <div class="fi d2"><span class="stat-icon">🏅</span><span class="stat-num" data-target="150">0</span>+<div class="stat-label">Performances</div></div>
+                <div class="fi d3"><span class="stat-icon">👥</span><span class="stat-num">All Ages</span><div class="stat-label">Always Welcome</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CLASS SCHEDULE PREVIEW -->
+    <section class="section schedule-section">
+        <div class="container">
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem">
+                <div>
+                    <span class="eyebrow fi">Classes</span>
+                    <h2 class="section-title section-title-xl fi d1">What We Offer</h2>
+                </div>
+                <a href="#" class="btn btn-crimson fi d2" onclick="go('contact');return false">Enroll Now</a>
+            </div>
+            <div class="schedule-grid">
+                <div class="schedule-card fi d1"><div class="schedule-header"><div class="schedule-icon">💃</div><div><div class="schedule-name">Bollywood &amp; Folk</div><div class="schedule-level">All Levels</div></div></div><div class="schedule-body"><p>High-energy classes covering freestyle Bollywood, Bhangra, Garba, and regional folk traditions.</p><span class="schedule-tag">All Ages</span></div></div>
+                <div class="schedule-card fi d2"><div class="schedule-header"><div class="schedule-icon">🌊</div><div><div class="schedule-name">Contemporary</div><div class="schedule-level">Beginner – Advanced</div></div></div><div class="schedule-body"><p>Fluid, expressive movement that bridges classical Indian styles with western contemporary dance.</p><span class="schedule-tag">Teens &amp; Adults</span></div></div>
+                <div class="schedule-card fi d3"><div class="schedule-header"><div class="schedule-icon">🎤</div><div><div class="schedule-name">Hip Hop</div><div class="schedule-level">Beginner – Intermediate</div></div></div><div class="schedule-body"><p>Authentic street style with rhythm, freestyle, and choreography in a high-energy environment.</p><span class="schedule-tag">All Ages</span></div></div>
+                <div class="schedule-card fi d4"><div class="schedule-header"><div class="schedule-icon">🪷</div><div><div class="schedule-name">Semi-Classical</div><div class="schedule-level">All Levels</div></div></div><div class="schedule-body"><p>Rooted in classical traditions like Bharatnatyam, blended with contemporary performance styles.</p><span class="schedule-tag">Kids &amp; Adults</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section testi-section">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:2.5rem">
+                <span class="eyebrow fi">Student Stories</span>
+                <h2 class="section-title section-title-lg fi d1">What Our Community Says</h2>
+                <div class="rule fi d2" style="margin:1rem auto"></div>
+            </div>
+            <div class="testi-grid">
+                <div class="testi-card fi d1"><div class="stars">★★★★★</div><blockquote>"Trupti and Araina's passion is contagious. My daughter transformed from a shy beginner to a confident performer in just one year."</blockquote><div class="testi-author">— Parent of a Student</div></div>
+                <div class="testi-card fi d2"><div class="stars">★★★★★</div><blockquote>"Rhythm Dancers isn't just a dance school — it's a family. The creativity and culture we explore here is unlike anything in NJ."</blockquote><div class="testi-author">— Adult Student</div></div>
+                <div class="testi-card fi d3"><div class="stars">★★★★★</div><blockquote>"Performing at the Disney Diwali Dance Fest was a dream come true. Trupti and Araina prepared us with such professionalism and heart."</blockquote><div class="testi-author">— Teen Performer</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section class="insta-section">
+        <div class="container">
+            <span class="eyebrow eyebrow-gold fi">Follow Along</span>
+            <h2 class="section-title section-title-xl fi d1" style="color:#fff">We're on Instagram</h2>
+            <div class="insta-handle fi d2">
+                <span>📸</span> @rhythm_dancer.ai
+            </div>
+            <p class="fi d2" style="color:rgba(245,239,232,.5);max-width:480px;margin:.5rem auto 0">
+                See our latest performances, rehearsals, and behind-the-scenes moments — updated regularly.
+            </p>
+
+            <!-- Decorative tile grid -->
+            <div class="insta-grid fi d2">
+                <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="insta-tile"><div class="insta-tile-inner">💃</div></a>
+                <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="insta-tile"><div class="insta-tile-inner">🪘</div></a>
+                <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="insta-tile"><div class="insta-tile-inner">🎬</div></a>
+                <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="insta-tile"><div class="insta-tile-inner">🌊</div></a>
+                <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="insta-tile"><div class="insta-tile-inner">🪷</div></a>
+                <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="insta-tile"><div class="insta-tile-inner">🎤</div></a>
+                <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="insta-tile"><div class="insta-tile-inner">🏆</div></a>
+                <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="insta-tile"><div class="insta-tile-inner">✨</div></a>
+                <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="insta-tile"><div class="insta-tile-inner">🎭</div></a>
+                <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="insta-tile"><div class="insta-tile-inner">💫</div></a>
+                <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="insta-tile"><div class="insta-tile-inner">🎵</div></a>
+                <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="insta-tile"><div class="insta-tile-inner">🌟</div></a>
+            </div>
+
+            <div class="insta-cta-row fi d3">
+                <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="insta-follow-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+                    Follow @rhythm_dancer.ai
+                </a>
+                <a href="https://www.facebook.com/Rhythmdancersusa" target="_blank" rel="noopener" class="btn btn-outline-w" style="border-radius:100px">
+                    👤 Facebook Page
+                </a>
+            </div>
+            <p class="insta-note fi d4">Click any tile to visit our Instagram · New content posted regularly</p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-banner">
+        <div class="container">
+            <span class="eyebrow eyebrow-gold fi" style="display:block;text-align:center">Ready to Begin?</span>
+            <h2 class="cta-title fi d1">Join <span class="cta-script">Rhythm Dancers</span> Today</h2>
+            <p class="fi d2">Open to all ages and skill levels — from first-timers to seasoned performers.</p>
+            <div class="cta-buttons fi d3">
+                <a href="#" class="btn btn-gold" onclick="go('contact');return false">Get in Touch</a>
+                <a href="#" class="btn btn-outline-w" onclick="go('events');return false">See Upcoming Events</a>
+            </div>
+        </div>
+    </div>
+
+</div><!-- /home -->
+
+<!-- ==================== ABOUT ==================== -->
+<div id="p-about" class="page">
+
+    <div class="page-banner">
+        <div class="container">
+            <span class="eyebrow eyebrow-gold">Our Story</span>
+            <h1>About <em>Rhythm Dancers</em></h1>
+        </div>
+    </div>
+
+    <section class="section director-section">
+        <div class="container">
+            <div class="director-grid">
+                <div class="director-photo fi" style="overflow:hidden;border-radius:var(--radius);background:#0D0520;">
+                    <img src="about.jpg" alt="Trupti and Araina Kotian at Carnegie Hall" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;">
+                </div>
+                <div class="fi d1">
+                    <span class="eyebrow">Artistic Directors</span>
+                    <h2 class="section-title section-title-lg">Trupti &amp; Araina Kotian</h2>
+                    <div class="rule"></div>
+                    <p class="bio-text">Meet Trupti and Araina Kotian, the visionary driving forces behind the renowned Rhythm Dancers. With over 10 years of professional experience, they have cultivated a team of award-winning dancers proficient in diverse styles, ranging from classical Bharatnatyam to energetic Bollywood, Bhangra, and contemporary dance.</p>
+                    <p class="bio-text">Under their expert guidance and passionate mentorship, students have graced national stages, including the prestigious Disney Diwali Dance Fest. Trupti and Araina are dedicated to fostering a nurturing environment that brings the pure joy of dance to enthusiasts of all ages and skill levels, transforming passion into artistic expression.</p>
+                    <div class="social-row">
+                        <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="social-pill">📸 Instagram</a>
+                        <a href="https://www.facebook.com/Rhythmdancersusa" target="_blank" rel="noopener" class="social-pill">👤 Facebook</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section school-bio-section">
+        <div class="container">
+            <div class="school-grid">
+                <div class="fi">
+                    <span class="eyebrow eyebrow-gold">The Academy</span>
+                    <h2 class="section-title section-title-lg" style="color:#fff">Rhythm Dancers</h2>
+                    <div class="rule rule-gold"></div>
+                    <p>Founded in 2014, Rhythm Dancers is a highly regarded academy in New Jersey, dedicated to making dance accessible and enjoyable for all ages. Under the guidance of founders Trupti and Araina Kotian, the school fosters individuality, creativity, and the joy of performance.</p>
+                    <p>Rhythm Dancers offers students opportunities to share ideas, create original choreography, learn by teaching peers, and explore culture through dance. It is a vibrant, inclusive community where passion meets technique, encouraging dancers to shine, express themselves confidently, and fully enjoy the art of movement.</p>
+                </div>
+                <div class="values-grid fi d1">
+                    <div class="value-card"><span class="value-icon">🎨</span><span class="value-label">Creativity</span></div>
+                    <div class="value-card"><span class="value-icon">🤝</span><span class="value-label">Community</span></div>
+                    <div class="value-card"><span class="value-icon">⭐</span><span class="value-label">Excellence</span></div>
+                    <div class="value-card"><span class="value-icon">💛</span><span class="value-label">Joy</span></div>
+                    <div class="value-card"><span class="value-icon">🌍</span><span class="value-label">Culture</span></div>
+                    <div class="value-card"><span class="value-icon">🌟</span><span class="value-label">Confidence</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div><!-- /about -->
+
+<!-- ==================== EVENTS ==================== -->
+<div id="p-events" class="page">
+
+    <div class="page-banner">
+        <div class="container">
+            <span class="eyebrow eyebrow-gold">What's On</span>
+            <h1>Upcoming <em>Events</em></h1>
+        </div>
+    </div>
+
+    <section class="section events-section">
+        <div class="container">
+            <button id="addEventBtn" class="btn btn-crimson" style="margin-bottom:2rem;display:none" onclick="openModal('evModal')">+ Add Event</button>
+            <div class="events-list" id="eventsList"></div>
+        </div>
+    </section>
+
+</div><!-- /events -->
+
+<!-- ==================== GALLERY ==================== -->
+<div id="p-gallery" class="page">
+
+    <div class="page-banner">
+        <div class="container">
+            <span class="eyebrow eyebrow-gold">Memories</span>
+            <h1>Our <em>Gallery</em></h1>
+        </div>
+    </div>
+
+    <!-- LIVE SOCIAL FEED -->
+    <section class="section" style="background:var(--dark); padding-top:3rem;">
+        <div class="container">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+                <div>
+                    <span class="eyebrow eyebrow-gold">Live Feed</span>
+                    <h2 class="section-title" style="color:#fff;margin-top:.25rem;">Instagram &amp; Facebook</h2>
+                </div>
+                <div style="display:flex;gap:.75rem;">
+                    <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="btn btn-crimson" style="font-size:.78rem;padding:.6rem 1.2rem;">📸 Instagram</a>
+                    <a href="https://www.facebook.com/Rhythmdancersusa" target="_blank" rel="noopener" class="btn btn-outline" style="font-size:.78rem;padding:.6rem 1.2rem;">👤 Facebook</a>
+                </div>
+            </div>
+
+            <!-- LIVE FEED EMBED SLOT — paste your Behold/ElfSight/Curator embed code here -->
+            <div id="socialFeedEmbed" style="min-height:320px;border-radius:var(--radius);overflow:hidden;">
+                <!-- If no embed is configured, show a link grid -->
+                <div class="social-feed-placeholder">
+                    <div class="sfp-inner">
+                        <div class="sfp-icon">📱</div>
+                        <h3>See our latest posts</h3>
+                        <p>Follow us on Instagram and Facebook for performance clips, event photos, and behind-the-scenes moments — updated regularly!</p>
+                        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+                            <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="btn btn-crimson">Open Instagram Feed</a>
+                            <a href="https://www.facebook.com/Rhythmdancersusa" target="_blank" rel="noopener" class="btn btn-outline">Open Facebook Page</a>
+                        </div>
+                        <p style="margin-top:1.5rem;font-size:.75rem;opacity:.5;max-width:420px;">To embed a live feed, sign up free at <strong>behold.so</strong> or <strong>elfsight.com</strong>, connect your Instagram, and paste the embed code in the HTML.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MANUAL GALLERY -->
+    <section class="section gallery-section">
+        <div class="container">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+                <div>
+                    <span class="eyebrow">Our Archive</span>
+                    <h2 class="section-title" style="margin-top:.25rem;">Photo &amp; Video Gallery</h2>
+                </div>
+                <button id="addGalleryBtn" class="btn btn-crimson" style="display:none" onclick="openGModal()">+ Add Item</button>
+            </div>
+            <div class="gallery-tabs">
+                <button class="g-tab active" id="tab-photos" onclick="switchTab('photos')">Photos</button>
+                <button class="g-tab"         id="tab-videos" onclick="switchTab('videos')">Videos</button>
+            </div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+    </section>
+
+</div><!-- /gallery -->
+
+<!-- ==================== CONTACT ==================== -->
+<div id="p-contact" class="page">
+
+    <div class="page-banner">
+        <div class="container">
+            <span class="eyebrow eyebrow-gold">Reach Us</span>
+            <h1>Get <em>In Touch</em></h1>
+        </div>
+    </div>
+
+    <section class="section contact-section">
+        <div class="container">
+            <div class="contact-grid">
+
+                <div class="contact-items fi">
+                    <div class="contact-row">
+                        <div class="c-icon">📍</div>
+                        <div><div class="c-label">Studio Location</div><div class="c-val">25 Mare Haven Ct<br>North Brunswick, NJ 08902</div></div>
+                    </div>
+                    <div class="contact-row">
+                        <div class="c-icon">📞</div>
+                        <div><div class="c-label">Phone</div><div class="c-val"><a href="tel:2152850825">215-285-0825</a></div></div>
+                    </div>
+                    <div class="contact-row">
+                        <div class="c-icon">✉️</div>
+                        <div><div class="c-label">Email</div><div class="c-val"><a href="mailto:myworld.kotian@gmail.com">myworld.kotian@gmail.com</a></div></div>
+                    </div>
+                    <div class="contact-row">
+                        <div class="c-icon">🌐</div>
+                        <div>
+                            <div class="c-label">Follow Us</div>
+                            <div class="social-row" style="margin-top:.5rem">
+                                <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="social-pill">📸 Instagram</a>
+                                <a href="https://www.facebook.com/Rhythmdancersusa" target="_blank" rel="noopener" class="social-pill">👤 Facebook</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fi d1">
+                    <span class="eyebrow" style="display:block;margin-bottom:1.5rem">Send a Message</span>
+                    <form class="contact-form" onsubmit="submitContact(event)">
+                        <div class="fg"><label>Your Name</label><input type="text" placeholder="Full name" required></div>
+                        <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com" required></div>
+                        <div class="fg"><label>Phone (optional)</label><input type="tel" placeholder="(123) 456-7890"></div>
+                        <div class="fg">
+                            <label>Dance Style Interest</label>
+                            <select>
+                                <option value="">Select a style…</option>
+                                <option>Freestyle Bollywood</option>
+                                <option>Folk Dance</option>
+                                <option>Contemporary</option>
+                                <option>Hip Hop</option>
+                                <option>Tollywood</option>
+                                <option>Semi-Classical</option>
+                                <option>Not sure yet — I'd love guidance</option>
+                            </select>
+                        </div>
+                        <div class="fg"><label>Message</label><textarea placeholder="Tell us about yourself, age group, experience level, and any questions…"></textarea></div>
+                        <button type="submit" class="btn btn-crimson" style="width:100%;justify-content:center">Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="map-wrap fi">
+                <iframe src="https://maps.google.com/maps?q=25+Mare+Haven+Ct+North+Brunswick+NJ+08902&output=embed" allowfullscreen loading="lazy" title="Rhythm Dancers"></iframe>
+            </div>
+        </div>
+    </section>
+
+</div><!-- /contact -->
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+    <div class="footer-grid">
+        <div>
+            <div class="footer-logo-lockup">
+                <span class="footer-logo-rhythm">Rhythm</span>
+                <span class="footer-logo-dancers">Dancers</span>
+            </div>
+            <div class="footer-sub">Dance Academy · Est. 2014</div>
+            <p class="footer-desc">Award-winning Bollywood dance academy in North Brunswick, NJ. Where passion meets technique.</p>
+            <div class="social-row" style="margin-top:1.25rem">
+                <a href="https://www.instagram.com/rhythm_dancer.ai" target="_blank" rel="noopener" class="social-pill" style="border-color:rgba(245,239,232,.15);color:rgba(245,239,232,.5)">📸 Instagram</a>
+                <a href="https://www.facebook.com/Rhythmdancersusa" target="_blank" rel="noopener" class="social-pill" style="border-color:rgba(245,239,232,.15);color:rgba(245,239,232,.5)">👤 Facebook</a>
+            </div>
+        </div>
+        <div>
+            <div class="footer-heading">Navigate</div>
+            <ul class="footer-links">
+                <li><a href="#" onclick="go('home');return false">Home</a></li>
+                <li><a href="#" onclick="go('about');return false">About Us</a></li>
+                <li><a href="#" onclick="go('events');return false">Events</a></li>
+                <li><a href="#" onclick="go('gallery');return false">Gallery</a></li>
+                <li><a href="#" onclick="go('contact');return false">Contact</a></li>
+            </ul>
+        </div>
+        <div>
+            <div class="footer-heading">Dance Styles</div>
+            <ul class="footer-links">
+                <li><a href="#">Freestyle Bollywood</a></li>
+                <li><a href="#">Folk Dance</a></li>
+                <li><a href="#">Contemporary</a></li>
+                <li><a href="#">Hip Hop</a></li>
+                <li><a href="#">Tollywood</a></li>
+                <li><a href="#">Semi-Classical</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2024 Rhythm Dancers. All rights reserved.</span>
+        <span>25 Mare Haven Ct, North Brunswick, NJ 08902</span>
+    </div>
+</footer>
+
+<!-- ==================== MODALS ==================== -->
+<div class="overlay" id="evModal">
+    <div class="modal">
+        <h3>Add New Event</h3>
+        <div class="fg"><label>Event Name</label><input type="text" id="evName" placeholder="e.g. Diwali Dance Showcase"></div>
+        <div class="fg"><label>Date</label><input type="date" id="evDate"></div>
+        <div class="fg"><label>Location</label><input type="text" id="evLoc" placeholder="e.g. Carnegie Hall, New York"></div>
+        <div class="fg"><label>Description (optional)</label><textarea id="evDesc" rows="3" placeholder="Brief description…"></textarea></div>
+        <div class="modal-actions">
+            <button class="btn btn-white" onclick="closeModal('evModal')">Cancel</button>
+            <button class="btn btn-crimson" onclick="addEvent()">Add Event</button>
+        </div>
+    </div>
+</div>
+
+<div class="overlay" id="gModal">
+    <div class="modal">
+        <h3>Add to Gallery</h3>
+        <div class="fg"><label>Type</label><select id="gType" onchange="updateGModal()"><option value="photo">Photo (Image URL)</option><option value="video">Video (YouTube URL)</option></select></div>
+        <div class="fg"><label id="gUrlLabel">Image URL</label><input type="url" id="gUrl" placeholder="https://…"></div>
+        <div class="fg"><label>Caption (optional)</label><input type="text" id="gCaption" placeholder="Describe this moment…"></div>
+        <div class="modal-actions">
+            <button class="btn btn-white" onclick="closeModal('gModal')">Cancel</button>
+            <button class="btn btn-crimson" onclick="addGItem()">Add</button>
+        </div>
+    </div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLB()">
+    <button class="lb-close">×</button>
+    <img id="lbImg" src="" alt="">
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ==================== SCRIPT ==================== -->
+<script>
+/* ---- DATA ---- */
+const DEFAULT_EVENTS = [
+    { id:1, name:'Carnegie All Indian Dance Festival', date:'2025-07-05', loc:'Carnegie Hall, New York, NY', desc:'A prestigious celebration of Indian dance traditions on a national stage.' },
+    { id:2, name:'India Day Parade', date:'2025-08-15', loc:'New York & New Jersey', desc:"Join us as Rhythm Dancers celebrates India's Independence Day with vibrant performances." }
+];
+const DEFAULT_GALLERY = [];
+
+function ld(k,d){ try{const s=localStorage.getItem(k);return s?JSON.parse(s):d;}catch{return d;} }
+function sv(k,v){ localStorage.setItem(k,JSON.stringify(v)); }
+function esc(s){ const d=document.createElement('div');d.appendChild(document.createTextNode(String(s??'')));return d.innerHTML; }
+
+/* ---- NAV ---- */
+function go(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('[data-p]').forEach(a => a.classList.remove('active'));
+    const el = document.getElementById('p-' + page);
+    if (el) el.classList.add('active');
+    document.querySelectorAll(`[data-p="${page}"]`).forEach(a => a.classList.add('active'));
+    window.scrollTo({ top:0, behavior:'smooth' });
+    if (page==='events') { renderEvents(); const ab=document.getElementById('addEventBtn'); if(ab) ab.style.display=sessionStorage.getItem('rd_authed')?'inline-flex':'none'; }
+    if (page==='gallery') { renderGallery(); const gb=document.getElementById('addGalleryBtn'); if(gb) gb.style.display=sessionStorage.getItem('rd_authed')?'inline-flex':'none'; }
+    setTimeout(observe, 80);
+}
+function toggleNav() {
+    document.getElementById('hbg').classList.toggle('open');
+    document.getElementById('mmenu').classList.toggle('open');
+}
+function closeNav() {
+    document.getElementById('hbg').classList.remove('open');
+    document.getElementById('mmenu').classList.remove('open');
+}
+window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', scrollY > 50);
+});
+
+/* ---- OBSERVER ---- */
+const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('v'); countUp(e.target); } });
+}, { threshold: 0.12 });
+function observe() { document.querySelectorAll('.fi:not(.v)').forEach(el => obs.observe(el)); }
+
+/* ---- COUNT UP ---- */
+function countUp(parent) {
+    parent.querySelectorAll('[data-target]').forEach(el => {
+        const target = +el.dataset.target;
+        let n = 0;
+        const step = Math.ceil(target / 40);
+        const timer = setInterval(() => {
+            n = Math.min(n + step, target);
+            el.textContent = n;
+            if (n >= target) clearInterval(timer);
+        }, 40);
+    });
+}
+
+/* ---- LIGHT STREAKS ---- */
+function makeStreaks() {
+    const c = document.getElementById('streaks');
+    for (let i = 0; i < 18; i++) {
+        const s = document.createElement('div');
+        s.className = 'streak';
+        s.style.cssText = `left:${Math.random()*100}%;height:${60+Math.random()*120}px;--d:${3+Math.random()*5}s;--delay:${Math.random()*8}s`;
+        c.appendChild(s);
+    }
+}
+
+/* ---- GALLERY TAB ---- */
+let activeTab = 'photos';
+function switchTab(tab) {
+    activeTab = tab;
+    document.getElementById('tab-photos').classList.toggle('active', tab==='photos');
+    document.getElementById('tab-videos').classList.toggle('active', tab==='videos');
+    renderGallery();
+}
+
+/* ---- EVENTS ---- */
+function renderEvents() {
+    const events = ld('rd_events', DEFAULT_EVENTS);
+    const list   = document.getElementById('eventsList');
+    const isAdmin = !!sessionStorage.getItem('rd_authed');
+    if (!events.length) {
+        list.innerHTML = `<div class="empty"><span class="icon">📅</span><p>No upcoming events yet.</p>${isAdmin?`<button class="btn btn-crimson" onclick="openModal('evModal')">Add First Event</button>`:''}</div>`;
+        return;
+    }
+    list.innerHTML = events
+        .sort((a,b) => new Date(a.date)-new Date(b.date))
+        .map(e => {
+            const d = new Date(e.date+'T12:00:00');
+            return `<div class="event-card fi">
+                <div class="event-date">
+                    <div class="event-month">${d.toLocaleString('default',{month:'short'}).toUpperCase()}</div>
+                    <div class="event-day">${d.getDate()}</div>
+                </div>
+                <div>
+                    <div class="event-name">${esc(e.name)}</div>
+                    <div class="event-place">📍 ${esc(e.loc)}</div>
+                    ${e.desc?`<div class="event-desc-text">${esc(e.desc)}</div>`:''}
+                </div>
+                ${isAdmin?`<button class="del-btn" onclick="delEvent(${e.id})">✕ Remove</button>`:''}
+            </div>`;
+        }).join('');
+    setTimeout(observe, 50);
+}
+function addEvent() {
+    const name=document.getElementById('evName').value.trim();
+    const date=document.getElementById('evDate').value;
+    const loc=document.getElementById('evLoc').value.trim();
+    const desc=document.getElementById('evDesc').value.trim();
+    if(!name||!date||!loc){toast('Fill in name, date, and location.');return;}
+    const events=ld('rd_events',DEFAULT_EVENTS);
+    events.push({id:Date.now(),name,date,loc,desc});
+    sv('rd_events',events);
+    closeModal('evModal');
+    renderEvents();
+    toast('Event added! 🎉');
+    ['evName','evDate','evLoc','evDesc'].forEach(id=>document.getElementById(id).value='');
+}
+function delEvent(id) {
+    const events=ld('rd_events',DEFAULT_EVENTS).filter(e=>e.id!==id);
+    sv('rd_events',events);
+    renderEvents();
+    toast('Event removed.');
+}
+
+/* ---- GALLERY ---- */
+function renderGallery() {
+    const items=ld('rd_gallery',DEFAULT_GALLERY).filter(i=>i.type===(activeTab==='photos'?'photo':'video'));
+    const grid=document.getElementById('galleryGrid');
+    const isAdmin=!!sessionStorage.getItem('rd_authed');
+    if(!items.length){grid.innerHTML=`<div class="empty"><span class="icon">${activeTab==='photos'?'🖼️':'🎬'}</span><p>No ${activeTab} yet.</p>${isAdmin?`<button class="btn btn-crimson" onclick="openGModal()">Add ${activeTab==='photos'?'Photo':'Video'}</button>`:''}</div>`;return;}
+    grid.innerHTML=items.map(item=>{
+        if(item.type==='photo'){
+            const inner=item.url?`<img src="${esc(item.url)}" alt="${esc(item.caption)}" loading="lazy">`:`<div class="g-placeholder"><span style="font-size:2.5rem">🖼️</span><span>${esc(item.caption||'Photo')}</span></div>`;
+            return `<div class="g-item fi" onclick="openLB('${esc(item.url)}')">${inner}<div class="g-caption">${esc(item.caption||'')}</div>${isAdmin?`<button class="g-delete" onclick="event.stopPropagation();delGItem(${item.id})">✕ Remove</button>`:''}</div>`;
+        }else{
+            const vid=ytId(item.url);
+            return `<div class="g-item fi" style="cursor:default">${vid?`<iframe src="https://www.youtube.com/embed/${esc(vid)}" allow="autoplay;encrypted-media" allowfullscreen></iframe>`:`<div class="g-placeholder"><span style="font-size:2.5rem">🎬</span><span>${esc(item.caption||'Video')}</span></div>`}<div class="g-caption">${esc(item.caption||'')}</div>${isAdmin?`<button class="g-delete" onclick="delGItem(${item.id})">✕ Remove</button>`:''}</div>`;
+        }
+    }).join('');
+    setTimeout(observe,50);
+}
+function ytId(url){if(!url)return null;const m=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\s]+)/);return m?m[1]:null;}
+function openGModal(){openModal('gModal');updateGModal();}
+function updateGModal(){const t=document.getElementById('gType').value;document.getElementById('gUrlLabel').textContent=t==='photo'?'Image URL':'YouTube URL';document.getElementById('gUrl').placeholder=t==='photo'?'https://example.com/photo.jpg':'https://youtube.com/watch?v=…';}
+function addGItem(){
+    const type=document.getElementById('gType').value;
+    const url=document.getElementById('gUrl').value.trim();
+    const caption=document.getElementById('gCaption').value.trim();
+    if(!url){toast('Please provide a URL.');return;}
+    const g=ld('rd_gallery',DEFAULT_GALLERY);
+    g.push({id:Date.now(),type,url,caption});
+    sv('rd_gallery',g);
+    closeModal('gModal');
+    activeTab=type==='photo'?'photos':'videos';
+    switchTab(activeTab);
+    toast('Added to gallery! 🎉');
+    document.getElementById('gUrl').value='';
+    document.getElementById('gCaption').value='';
+}
+function delGItem(id){const g=ld('rd_gallery',DEFAULT_GALLERY).filter(i=>i.id!==id);sv('rd_gallery',g);renderGallery();toast('Removed.');}
+
+/* ---- LIGHTBOX ---- */
+function openLB(url){if(!url)return;document.getElementById('lbImg').src=url;document.getElementById('lightbox').classList.add('open');}
+function closeLB(){document.getElementById('lightbox').classList.remove('open');}
+
+/* ---- MODALS ---- */
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');}));
+
+/* ---- CONTACT ---- */
+function submitContact(e){e.preventDefault();toast("Message sent! We'll be in touch soon. 🎉");e.target.reset();}
+
+/* ---- TOAST ---- */
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3000);}
+
+/* ---- INIT ---- */
+document.addEventListener('DOMContentLoaded', () => {
+    makeStreaks();
+    observe();
+});
+</script>
+</body>
+</html>

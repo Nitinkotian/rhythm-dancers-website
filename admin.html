@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhythm Dancers — Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --gold: #C9962A; --gold-light: #E8B84B; --primary: #7B1D3C;
+            --dark: #0E0A0C; --surface: #191015; --surface-2: #241620;
+            --text: #F5EFE8; --text-muted: #9A8A82; --text-dim: #5A4A42;
+            --border: rgba(201,150,42,.18); --radius: 10px;
+            --peacock: #1B6B6A; --success: #2A7A4A; --danger: #8B2020;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--text); line-height: 1.6; min-height: 100vh; }
+
+        /* ===== LOGIN / MFA SCREENS ===== */
+        .auth-screen {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem;
+        }
+        .login-box {
+            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 3rem 2.5rem; max-width: 400px; width: 100%; text-align: center;
+        }
+        .login-box h1 { font-family: 'Cormorant Garant', serif; font-size: 2rem; color: var(--gold-light); margin-bottom: .25rem; }
+        .login-box .subtitle { font-size: .85rem; color: var(--text-muted); margin-bottom: 2rem; }
+        .login-box input {
+            width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+            border-radius: 6px; padding: .75rem 1rem; color: var(--text);
+            font-family: 'Inter', sans-serif; font-size: .95rem; outline: none;
+            margin-bottom: 1rem; transition: border-color .2s;
+        }
+        .login-box input:focus { border-color: var(--gold); }
+        .login-error { color: #e57373; font-size: .82rem; margin-bottom: .75rem; display: none; min-height: 1.2em; }
+
+        /* OTP input — large digits */
+        .otp-input {
+            width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+            border-radius: 8px; padding: 1rem; color: var(--text);
+            font-family: 'Inter', sans-serif; font-size: 2rem; font-weight: 600;
+            letter-spacing: .4em; text-align: center; outline: none;
+            margin-bottom: 1rem; transition: border-color .2s;
+        }
+        .otp-input:focus { border-color: var(--gold); }
+
+        /* MFA badge on login screen */
+        .mfa-badge {
+            display: inline-flex; align-items: center; gap: .4rem;
+            background: rgba(27,107,106,.2); color: #2AADA0;
+            border: 1px solid rgba(27,107,106,.35); border-radius: 100px;
+            font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+            padding: .3rem .85rem; margin-bottom: 1.25rem;
+        }
+        .timer-ring { font-size: .9rem; }
+
+        /* ===== ADMIN SHELL ===== */
+        #adminShell { display: none; }
+        .admin-nav {
+            background: var(--surface); border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between;
+        }
+        .admin-logo { font-family: 'Cormorant Garant', serif; font-size: 1.4rem; font-weight: 700; color: var(--gold-light); }
+        .admin-nav-right { display: flex; gap: 1rem; align-items: center; }
+        .admin-layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 57px); }
+        .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 1.5rem 0; }
+        .sidebar-item {
+            display: flex; align-items: center; gap: .75rem;
+            padding: .75rem 1.5rem; cursor: pointer; font-size: .88rem;
+            color: var(--text-muted); transition: all .2s; border-left: 2px solid transparent;
+            background: none; border-right: none; border-top: none; border-bottom: none;
+            width: 100%; text-align: left; font-family: 'Inter', sans-serif;
+        }
+        .sidebar-item:hover { color: var(--text); background: rgba(201,150,42,.06); }
+        .sidebar-item.active { color: var(--gold-light); border-left-color: var(--gold-light); background: rgba(201,150,42,.08); }
+        .sidebar-item .si { font-size: 1.1rem; }
+
+        .admin-content { padding: 2rem; overflow-y: auto; }
+        .admin-section { display: none; }
+        .admin-section.active { display: block; }
+
+        /* CARDS */
+        .admin-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.75rem; }
+        .admin-header h2 { font-family: 'Cormorant Garant', serif; font-size: 1.8rem; color: var(--text); }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(300px,1fr)); gap: 1rem; margin-bottom: 1rem; }
+        .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+        .stat-card .num { font-family: 'Cormorant Garant', serif; font-size: 2.5rem; font-weight: 700; color: var(--gold-light); }
+        .stat-card .label { font-size: .78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .1em; margin-top: .2rem; }
+
+        /* TABLE */
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th { text-align: left; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); padding: .75rem 1rem; border-bottom: 1px solid var(--border); }
+        .data-table td { padding: .85rem 1rem; border-bottom: 1px solid rgba(201,150,42,.08); font-size: .88rem; color: var(--text-muted); vertical-align: middle; }
+        .data-table tr:hover td { background: rgba(201,150,42,.04); }
+        .data-table td:first-child { color: var(--text); font-weight: 500; }
+        .badge { display: inline-block; padding: .2rem .65rem; border-radius: 100px; font-size: .72rem; font-weight: 600; }
+        .badge-gold { background: rgba(201,150,42,.15); color: var(--gold-light); }
+        .badge-teal { background: rgba(27,107,106,.2); color: #2A9090; }
+        .badge-green { background: rgba(42,122,74,.2); color: #3AB46A; }
+        .badge-red   { background: rgba(139,32,32,.2); color: #D06060; }
+
+        /* FORM */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .fg { margin-bottom: 0; }
+        .fg.full { grid-column: 1/-1; }
+        .fg label { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: .4rem; }
+        .fg input, .fg textarea, .fg select {
+            width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+            border-radius: 6px; padding: .7rem 1rem; color: var(--text);
+            font-family: 'Inter', sans-serif; font-size: .9rem; outline: none;
+            transition: border-color .2s;
+        }
+        .fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--gold); }
+        .fg textarea { resize: vertical; min-height: 80px; }
+
+        /* BUTTONS */
+        .btn { display: inline-flex; align-items: center; gap: .4rem; padding: .65rem 1.4rem; border-radius: 4px; font-weight: 600; font-size: .82rem; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; border: none; transition: all .22s; font-family: 'Inter', sans-serif; }
+        .btn-gold { background: linear-gradient(135deg,var(--gold),var(--gold-light)); color: #0E0A0C; }
+        .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(201,150,42,.3); }
+        .btn-outline { background: transparent; color: var(--text); border: 1.5px solid rgba(245,239,232,.2); }
+        .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+        .btn-danger { background: transparent; color: #e57373; border: 1px solid rgba(229,115,115,.3); }
+        .btn-danger:hover { background: rgba(229,115,115,.1); }
+        .btn-success { background: rgba(42,122,74,.2); color: #3AB46A; border: 1px solid rgba(42,122,74,.35); }
+        .btn-success:hover { background: rgba(42,122,74,.35); }
+        .btn-sm { padding: .4rem .9rem; font-size: .75rem; }
+        .btn-link { background: none; border: none; padding: 0; color: var(--text-muted); font-size: .82rem; cursor: pointer; font-family: 'Inter', sans-serif; }
+        .btn-link:hover { color: var(--gold-light); }
+
+        /* GALLERY THUMBS */
+        .thumb-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(160px,1fr)); gap: 1rem; }
+        .thumb { aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); position: relative; }
+        .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .thumb .thumb-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .2s; }
+        .thumb:hover .thumb-overlay { opacity: 1; }
+        .thumb-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--text-dim); font-size: 1.5rem; }
+        .thumb-label { font-size: .72rem; color: var(--text-muted); margin-top: .35rem; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* MFA SETUP */
+        .mfa-status-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding: 1rem 1.25rem; border-radius: 8px; }
+        .mfa-status-row.enabled  { background: rgba(42,122,74,.12); border: 1px solid rgba(42,122,74,.3); }
+        .mfa-status-row.disabled { background: rgba(139,32,32,.1);  border: 1px solid rgba(139,32,32,.25); }
+        .mfa-icon { font-size: 1.75rem; }
+        .mfa-label { font-weight: 700; font-size: 1rem; }
+        .mfa-desc  { font-size: .82rem; color: var(--text-muted); }
+
+        #qrContainer { background: #fff; display: inline-block; padding: 1rem; border-radius: 8px; margin: 1.25rem 0; }
+        .secret-box {
+            background: var(--surface-2); border: 1px dashed var(--border); border-radius: 6px;
+            padding: .65rem 1rem; font-family: monospace; font-size: .9rem; color: var(--gold-light);
+            letter-spacing: .12em; word-break: break-all; margin-bottom: 1rem; cursor: pointer;
+        }
+        .secret-box:hover { border-color: var(--gold); }
+
+        /* TOAST */
+        .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 400; background: var(--peacock); color: #fff; padding: .8rem 1.4rem; border-radius: 8px; font-size: .86rem; font-weight: 500; transform: translateY(60px); opacity: 0; transition: all .3s; pointer-events: none; }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        .section-divider { height: 1px; background: var(--border); margin: 1.75rem 0; }
+
+        @media (max-width: 700px) {
+            .admin-layout { grid-template-columns: 1fr; }
+            .sidebar { display: flex; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 0; }
+            .sidebar-item { white-space: nowrap; border-left: none; border-bottom: 2px solid transparent; padding: 1rem; }
+            .sidebar-item.active { border-left: none; border-bottom-color: var(--gold-light); }
+            .form-grid { grid-template-columns: 1fr; }
+            .fg.full { grid-column: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== STEP 1: PASSWORD ==================== -->
+<div id="loginScreen" class="auth-screen">
+    <div class="login-box">
+        <h1>Rhythm Dancers</h1>
+        <p class="subtitle">Admin Panel — sign in to continue</p>
+        <input type="password" id="pwInput" placeholder="Password" onkeydown="if(event.key==='Enter')login()">
+        <div class="login-error" id="loginErr">Incorrect password. Please try again.</div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="login()">Continue →</button>
+        <button onclick="showResetScreen()" style="margin-top:.75rem;background:none;border:none;color:var(--text-dim);font-size:.72rem;cursor:pointer;text-decoration:underline">Forgot password?</button>
+    </div>
+</div>
+
+<!-- ==================== STEP 1b: MFA PASSWORD RESET ==================== -->
+<div id="resetScreen" class="auth-screen" style="display:none">
+    <div class="login-box">
+        <h1>Rhythm Dancers</h1>
+        <div class="mfa-badge"><span>🔐</span> Reset Password</div>
+        <p class="subtitle" id="resetSubtitle">Enter the 6-digit code from your authenticator app to verify identity</p>
+        <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6"
+               class="otp-input" id="resetOtpInput" placeholder="000000"
+               onkeydown="if(event.key==='Enter')verifyResetMFA()"
+               oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)">
+        <div class="login-error" id="resetOtpErr">Invalid code. Please try again.</div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="verifyResetMFA()">Verify →</button>
+        <button onclick="backToLoginFromReset()" style="margin-top:1rem;background:none;border:none;color:var(--text-dim);font-size:.8rem;cursor:pointer">← Back to login</button>
+    </div>
+</div>
+
+<!-- ==================== STEP 1c: NEW PASSWORD FORM ==================== -->
+<div id="newPwScreen" class="auth-screen" style="display:none">
+    <div class="login-box">
+        <h1>Rhythm Dancers</h1>
+        <div class="mfa-badge"><span>🔑</span> Set New Password</div>
+        <p class="subtitle">MFA verified. Enter your new password below.</p>
+        <input type="password" id="resetNewPw" placeholder="New password (min 8 chars)" style="width:100%;padding:.85rem 1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#fff;font-size:.95rem;margin-bottom:.75rem;outline:none;">
+        <input type="password" id="resetConfirmPw" placeholder="Confirm new password" style="width:100%;padding:.85rem 1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#fff;font-size:.95rem;margin-bottom:.75rem;outline:none;" onkeydown="if(event.key==='Enter')saveNewPassword()">
+        <div class="login-error" id="newPwErr">Passwords do not match.</div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="saveNewPassword()">Save New Password</button>
+    </div>
+</div>
+
+<!-- ==================== STEP 2: MFA CODE ==================== -->
+<div id="mfaScreen" class="auth-screen" style="display:none">
+    <div class="login-box">
+        <h1>Rhythm Dancers</h1>
+        <div class="mfa-badge"><span>🔐</span> Two-Factor Authentication</div>
+        <p class="subtitle">Enter the 6-digit code from your authenticator app</p>
+        <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6"
+               class="otp-input" id="otpInput" placeholder="000000"
+               onkeydown="if(event.key==='Enter')verifyMFA()"
+               oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)">
+        <div style="margin-bottom:.75rem;font-size:.78rem;color:var(--text-muted)">
+            Code refreshes every 30 seconds · <span id="otpTimer" style="color:var(--gold-light)">30s</span>
+        </div>
+        <div class="login-error" id="mfaErr">Invalid code. Please try again.</div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="verifyMFA()">Verify & Sign In</button>
+        <button onclick="backToPassword()" style="margin-top:1rem;background:none;border:none;color:var(--text-dim);font-size:.8rem;cursor:pointer">← Back to password</button>
+    </div>
+</div>
+
+<!-- ==================== ADMIN SHELL ==================== -->
+<div id="adminShell">
+
+    <div class="admin-nav">
+        <div class="admin-logo">Rhythm Dancers <span style="color:var(--text-muted);font-size:.9rem;font-family:'Inter',sans-serif;font-weight:400"> — Admin</span></div>
+        <div class="admin-nav-right">
+            <span id="mfaNavBadge" style="display:none" class="badge badge-teal" title="MFA active">🔐 MFA</span>
+            <a href="index.html" target="_blank" class="btn btn-outline btn-sm">View Site ↗</a>
+            <button class="btn btn-outline btn-sm" onclick="logout()">Sign Out</button>
+        </div>
+    </div>
+
+    <div class="admin-layout">
+        <div class="sidebar">
+            <button class="sidebar-item active" onclick="showSection('dashboard')" data-s="dashboard"><span class="si">📊</span> Dashboard</button>
+            <button class="sidebar-item" onclick="showSection('events')"    data-s="events"><span class="si">📅</span> Events</button>
+            <button class="sidebar-item" onclick="showSection('gallery')"   data-s="gallery"><span class="si">🖼️</span> Gallery</button>
+            <button class="sidebar-item" onclick="showSection('settings')"  data-s="settings"><span class="si">⚙️</span> Settings</button>
+        </div>
+
+        <div class="admin-content">
+
+            <!-- DASHBOARD -->
+            <div class="admin-section active" id="sec-dashboard">
+                <div class="admin-header">
+                    <h2>Dashboard</h2>
+                    <span style="font-size:.82rem;color:var(--text-dim)" id="dashDate"></span>
+                </div>
+                <div class="card-grid">
+                    <div class="stat-card"><div class="num" id="statEvents">–</div><div class="label">Upcoming Events</div></div>
+                    <div class="stat-card"><div class="num" id="statPhotos">–</div><div class="label">Photos in Gallery</div></div>
+                    <div class="stat-card"><div class="num" id="statVideos">–</div><div class="label">Videos in Gallery</div></div>
+                </div>
+                <div class="card" style="margin-top:1.5rem">
+                    <p style="font-size:.88rem;font-weight:600;color:var(--text);margin-bottom:1.25rem">Quick Actions</p>
+                    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+                        <button class="btn btn-gold" onclick="showSection('events');openEvForm()">+ Add Event</button>
+                        <button class="btn btn-outline" onclick="showSection('gallery');document.getElementById('gTab-photos').click()">+ Add Photo</button>
+                        <button class="btn btn-outline" onclick="showSection('gallery');document.getElementById('gTab-videos').click()">+ Add Video</button>
+                    </div>
+                </div>
+                <div class="card" style="margin-top:1rem">
+                    <p style="font-weight:600;color:var(--text);margin-bottom:1rem;font-size:.88rem">Next Upcoming Event</p>
+                    <div id="nextEvent" style="font-size:.9rem;color:var(--text-muted)">Loading…</div>
+                </div>
+            </div>
+
+            <!-- EVENTS -->
+            <div class="admin-section" id="sec-events">
+                <div class="admin-header">
+                    <h2>Events</h2>
+                    <button class="btn btn-gold" onclick="openEvForm()">+ Add Event</button>
+                </div>
+                <div class="card" id="evForm" style="display:none;margin-bottom:1.5rem">
+                    <p style="font-weight:600;color:var(--text);margin-bottom:1.25rem">New Event</p>
+                    <div class="form-grid">
+                        <div class="fg"><label>Event Name</label><input type="text" id="evName" placeholder="e.g. Diwali Dance Showcase"></div>
+                        <div class="fg"><label>Date</label><input type="date" id="evDate"></div>
+                        <div class="fg"><label>Location</label><input type="text" id="evLoc" placeholder="e.g. Carnegie Hall, New York"></div>
+                        <div class="fg"><label>Time (optional)</label><input type="text" id="evTime" placeholder="e.g. 6:00 PM"></div>
+                        <div class="fg full"><label>Description</label><textarea id="evDesc" placeholder="Brief description of the event…"></textarea></div>
+                    </div>
+                    <div style="display:flex;gap:.75rem;margin-top:1.25rem">
+                        <button class="btn btn-gold" onclick="addEvent()">Save Event</button>
+                        <button class="btn btn-outline" onclick="closeEvForm()">Cancel</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <table class="data-table" id="evTable">
+                        <thead><tr><th>Event</th><th>Date</th><th>Location</th><th>Actions</th></tr></thead>
+                        <tbody id="evBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- GALLERY -->
+            <div class="admin-section" id="sec-gallery">
+                <div class="admin-header"><h2>Gallery</h2></div>
+                <div style="display:flex;gap:1rem;margin-bottom:1.5rem;border-bottom:1px solid var(--border)">
+                    <button id="gTab-photos" class="btn btn-link" style="padding:.65rem 0;border-bottom:2px solid var(--gold-light);color:var(--gold-light)" onclick="showGTab('photos')">Photos</button>
+                    <button id="gTab-videos" class="btn btn-link" style="padding:.65rem 0;border-bottom:2px solid transparent" onclick="showGTab('videos')">Videos</button>
+                </div>
+                <div class="card" id="photoForm" style="margin-bottom:1.5rem">
+                    <p style="font-weight:600;color:var(--text);margin-bottom:1.25rem">Add Photo</p>
+                    <div class="form-grid">
+                        <div class="fg"><label>Image URL</label><input type="url" id="photoUrl" placeholder="https://example.com/photo.jpg"></div>
+                        <div class="fg"><label>Caption</label><input type="text" id="photoCaption" placeholder="Describe this moment…"></div>
+                    </div>
+                    <button class="btn btn-gold" style="margin-top:1rem" onclick="addPhoto()">Add Photo</button>
+                </div>
+                <div class="card" id="videoForm" style="display:none;margin-bottom:1.5rem">
+                    <p style="font-weight:600;color:var(--text);margin-bottom:1.25rem">Add Video</p>
+                    <div class="form-grid">
+                        <div class="fg"><label>YouTube URL</label><input type="url" id="videoUrl" placeholder="https://youtube.com/watch?v=…"></div>
+                        <div class="fg"><label>Caption</label><input type="text" id="videoCaption" placeholder="Describe this video…"></div>
+                    </div>
+                    <button class="btn btn-gold" style="margin-top:1rem" onclick="addVideo()">Add Video</button>
+                </div>
+                <div class="thumb-grid" id="thumbGrid"></div>
+                <p id="emptyGallery" style="color:var(--text-dim);font-size:.88rem;text-align:center;padding:3rem;display:none">No items yet. Add one above.</p>
+            </div>
+
+            <!-- SETTINGS -->
+            <div class="admin-section" id="sec-settings">
+                <div class="admin-header"><h2>Settings</h2></div>
+
+                <!-- MFA CARD -->
+                <div class="card" style="max-width:520px">
+                    <p style="font-weight:600;color:var(--text);margin-bottom:1.25rem">🔐 Two-Factor Authentication (MFA)</p>
+
+                    <!-- Status row -->
+                    <div id="mfaStatusRow" class="mfa-status-row disabled">
+                        <span class="mfa-icon" id="mfaStatusIcon">🔓</span>
+                        <div>
+                            <div class="mfa-label" id="mfaStatusLabel">MFA Disabled</div>
+                            <div class="mfa-desc" id="mfaStatusDesc">Your account is protected by password only.</div>
+                        </div>
+                    </div>
+
+                    <!-- Enable button -->
+                    <div id="mfaEnableSection">
+                        <p style="font-size:.83rem;color:var(--text-muted);margin-bottom:1.25rem;line-height:1.7">
+                            Enable two-factor authentication to require a one-time code from your phone
+                            (Google Authenticator, Authy, or any TOTP app) each time you sign in.
+                        </p>
+                        <button class="btn btn-gold" onclick="startMFASetup()">Enable MFA →</button>
+                    </div>
+
+                    <!-- Setup flow (hidden until Enable clicked) -->
+                    <div id="mfaSetupSection" style="display:none">
+                        <p style="font-size:.83rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.7">
+                            <strong style="color:var(--text)">Step 1:</strong> Scan this QR code with your authenticator app
+                            (Google Authenticator, Authy, 1Password, etc.)
+                        </p>
+                        <div id="qrContainer"></div>
+                        <p style="font-size:.78rem;color:var(--text-muted);margin-bottom:.5rem">Or enter this key manually:</p>
+                        <div class="secret-box" id="secretDisplay" onclick="copySecret()" title="Click to copy"></div>
+                        <p style="font-size:.72rem;color:var(--text-dim);margin-bottom:1.5rem">Click the key to copy · Keep it safe — you'll need it if you get a new phone</p>
+                        <p style="font-size:.83rem;color:var(--text-muted);margin-bottom:.75rem">
+                            <strong style="color:var(--text)">Step 2:</strong> Enter the 6-digit code shown in your app to confirm setup
+                        </p>
+                        <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
+                            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6"
+                                   id="setupOtp" placeholder="000000"
+                                   style="width:160px;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:.7rem 1rem;color:var(--text);font-family:'Inter',sans-serif;font-size:1.3rem;letter-spacing:.25em;text-align:center;outline:none;"
+                                   oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)"
+                                   onkeydown="if(event.key==='Enter')confirmMFASetup()">
+                            <button class="btn btn-gold" onclick="confirmMFASetup()">Activate MFA</button>
+                            <button class="btn btn-outline" onclick="cancelMFASetup()">Cancel</button>
+                        </div>
+                        <div id="setupErr" style="color:#e57373;font-size:.82rem;margin-top:.75rem;display:none">Invalid code — check your app and try again.</div>
+                    </div>
+
+                    <!-- Disable section (shown when MFA is enabled) -->
+                    <div id="mfaDisableSection" style="display:none">
+                        <p style="font-size:.83rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.7">
+                            To disable MFA, enter your current authenticator code to confirm.
+                        </p>
+                        <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
+                            <input type="text" inputmode="numeric" maxlength="6"
+                                   id="disableOtp" placeholder="000000"
+                                   style="width:160px;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:.7rem 1rem;color:var(--text);font-family:'Inter',sans-serif;font-size:1.3rem;letter-spacing:.25em;text-align:center;outline:none;"
+                                   oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)"
+                                   onkeydown="if(event.key==='Enter')disableMFA()">
+                            <button class="btn btn-danger" onclick="disableMFA()">Disable MFA</button>
+                        </div>
+                        <div id="disableErr" style="color:#e57373;font-size:.82rem;margin-top:.75rem;display:none">Invalid code.</div>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- PASSWORD CARD -->
+                <div class="card" style="max-width:480px">
+                    <p style="font-weight:600;color:var(--text);margin-bottom:1.25rem">Change Admin Password</p>
+                    <div style="display:flex;flex-direction:column;gap:1rem">
+                        <div class="fg"><label>Current Password</label><input type="password" id="oldPw" placeholder="Current password"></div>
+                        <div class="fg"><label>New Password</label><input type="password" id="newPw" placeholder="New password (min 8 chars)"></div>
+                        <div class="fg"><label>Confirm New Password</label><input type="password" id="confirmPw" placeholder="Repeat new password"></div>
+                        <button class="btn btn-gold" style="align-self:flex-start" onclick="changePassword()">Update Password</button>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- DATA CARD -->
+                <div class="card" style="max-width:480px">
+                    <p style="font-weight:600;color:var(--text);margin-bottom:.5rem">Data Management</p>
+                    <p style="font-size:.83rem;color:var(--text-muted);margin-bottom:1.25rem">Events and gallery items are stored in your browser's local storage.</p>
+                    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+                        <button class="btn btn-outline btn-sm" onclick="exportData()">Export Data (JSON)</button>
+                        <button class="btn btn-danger btn-sm" onclick="clearAll()">Clear All Data</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================================================================
+   TOTP — RFC 6238 implementation using Web Crypto API
+   Compatible with Google Authenticator, Authy, 1Password, etc.
+================================================================ */
+const B32_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+
+function base32Encode(bytes) {
+    let bits = 0, val = 0, out = '';
+    for (const b of bytes) {
+        val = (val << 8) | b; bits += 8;
+        while (bits >= 5) { out += B32_CHARS[(val >>> (bits - 5)) & 31]; bits -= 5; }
+    }
+    if (bits > 0) out += B32_CHARS[(val << (5 - bits)) & 31];
+    return out;
+}
+
+function base32Decode(str) {
+    str = str.toUpperCase().replace(/[^A-Z2-7]/g, '');
+    let bits = 0, val = 0;
+    const out = [];
+    for (const c of str) {
+        const idx = B32_CHARS.indexOf(c);
+        if (idx < 0) continue;
+        val = (val << 5) | idx; bits += 5;
+        if (bits >= 8) { out.push((val >>> (bits - 8)) & 255); bits -= 8; }
+    }
+    return new Uint8Array(out);
+}
+
+function generateSecret() {
+    const bytes = new Uint8Array(20);
+    crypto.getRandomValues(bytes);
+    return base32Encode(bytes);
+}
+
+async function getTOTP(secret, offset = 0) {
+    const key = base32Decode(secret);
+    const step = Math.floor(Date.now() / 1000 / 30) + offset;
+    const buf  = new ArrayBuffer(8);
+    new DataView(buf).setUint32(4, step >>> 0);
+    const hmacKey = await crypto.subtle.importKey(
+        'raw', key, { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']
+    );
+    const sig  = new Uint8Array(await crypto.subtle.sign('HMAC', hmacKey, buf));
+    const off  = sig[19] & 0x0f;
+    const code = (((sig[off] & 0x7f) << 24) | (sig[off+1] << 16) | (sig[off+2] << 8) | sig[off+3]) % 1000000;
+    return code.toString().padStart(6, '0');
+}
+
+async function verifyTOTP(secret, userCode) {
+    const c = userCode.trim();
+    // Check current window and ±1 (60s tolerance for clock drift)
+    for (const offset of [0, -1, 1]) {
+        if (await getTOTP(secret, offset) === c) return true;
+    }
+    return false;
+}
+
+/* ================================================================
+   AUTH
+================================================================ */
+const DEFAULT_PW = 'rhythmdancers2024';
+let _pendingAuth = false;
+
+async function sha256(str) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+function getMFASecret() { return localStorage.getItem('rd_mfa_secret') || null; }
+function isMFAEnabled() { return !!getMFASecret(); }
+
+function getStoredHash() {
+    const stored = localStorage.getItem('rd_admin_pw_hash');
+    if (stored) return Promise.resolve(stored);
+    // First run: hash the default password and store it
+    return sha256(DEFAULT_PW).then(h => { localStorage.setItem('rd_admin_pw_hash', h); return h; });
+}
+
+function showResetScreen() {
+    if (!isMFAEnabled()) {
+        document.getElementById('loginErr').style.display = 'block';
+        document.getElementById('loginErr').textContent = 'Password reset requires MFA to be enabled. Please contact the site administrator.';
+        return;
+    }
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('resetOtpInput').value = '';
+    document.getElementById('resetOtpErr').style.display = 'none';
+    document.getElementById('resetScreen').style.display = 'flex';
+    document.getElementById('resetOtpInput').focus();
+}
+
+async function verifyResetMFA() {
+    const code = document.getElementById('resetOtpInput').value.trim();
+    const secret = getMFASecret();
+    const valid = await verifyTOTP(secret, code);
+    if (!valid) {
+        document.getElementById('resetOtpErr').style.display = 'block';
+        document.getElementById('resetOtpInput').value = '';
+        document.getElementById('resetOtpInput').focus();
+        return;
+    }
+    document.getElementById('resetScreen').style.display = 'none';
+    document.getElementById('resetNewPw').value = '';
+    document.getElementById('resetConfirmPw').value = '';
+    document.getElementById('newPwErr').style.display = 'none';
+    document.getElementById('newPwScreen').style.display = 'flex';
+    document.getElementById('resetNewPw').focus();
+}
+
+async function saveNewPassword() {
+    const nw   = document.getElementById('resetNewPw').value;
+    const conf = document.getElementById('resetConfirmPw').value;
+    const err  = document.getElementById('newPwErr');
+    if (nw.length < 8) { err.style.display='block'; err.textContent='Password must be at least 8 characters.'; return; }
+    if (nw !== conf)   { err.style.display='block'; err.textContent='Passwords do not match.'; return; }
+    localStorage.setItem('rd_admin_pw_hash', await sha256(nw));
+    localStorage.removeItem('rd_admin_pw');
+    document.getElementById('newPwScreen').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('pwInput').value = '';
+    document.getElementById('loginErr').style.display = 'block';
+    document.getElementById('loginErr').style.color = '#81c784';
+    document.getElementById('loginErr').textContent = 'Password updated. Please log in with your new password.';
+}
+
+function backToLoginFromReset() {
+    document.getElementById('resetScreen').style.display = 'none';
+    document.getElementById('newPwScreen').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('loginErr').style.display = 'none';
+    document.getElementById('loginErr').style.color = '#e57373';
+}
+
+async function login() {
+    const pw = document.getElementById('pwInput').value;
+    const [inputHash, storedHash] = await Promise.all([sha256(pw), getStoredHash()]);
+    if (inputHash !== storedHash) {
+        document.getElementById('loginErr').style.display = 'block';
+        document.getElementById('loginErr').textContent = 'Incorrect password. Please try again.';
+        return;
+    }
+    document.getElementById('loginErr').style.display = 'none';
+
+    if (isMFAEnabled()) {
+        _pendingAuth = true;
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('mfaScreen').style.display   = 'flex';
+        document.getElementById('otpInput').value = '';
+        document.getElementById('mfaErr').style.display = 'none';
+        document.getElementById('otpInput').focus();
+        startOtpTimer();
+    } else {
+        grantAccess();
+    }
+}
+
+async function verifyMFA() {
+    if (!_pendingAuth) return;
+    const code   = document.getElementById('otpInput').value.trim();
+    const secret = getMFASecret();
+    const valid  = await verifyTOTP(secret, code);
+    if (valid) {
+        _pendingAuth = false;
+        document.getElementById('mfaScreen').style.display = 'none';
+        grantAccess();
+    } else {
+        document.getElementById('mfaErr').style.display = 'block';
+        document.getElementById('otpInput').value = '';
+        document.getElementById('otpInput').focus();
+    }
+}
+
+function backToPassword() {
+    _pendingAuth = false;
+    stopOtpTimer();
+    document.getElementById('mfaScreen').style.display   = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('pwInput').value = '';
+}
+
+function grantAccess() {
+    sessionStorage.setItem('rd_authed', '1');
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('mfaScreen').style.display   = 'none';
+    document.getElementById('adminShell').style.display  = 'block';
+    if (isMFAEnabled()) document.getElementById('mfaNavBadge').style.display = 'inline-flex';
+    initAdmin();
+}
+
+function logout() {
+    sessionStorage.removeItem('rd_authed');
+    location.reload();
+}
+
+async function changePassword() {
+    const old  = document.getElementById('oldPw').value;
+    const nw   = document.getElementById('newPw').value;
+    const conf = document.getElementById('confirmPw').value;
+    if (nw.length < 8) { toast('New password must be at least 8 characters.'); return; }
+    if (nw !== conf)   { toast('Passwords do not match.'); return; }
+    const [oldHash, storedHash] = await Promise.all([sha256(old), getStoredHash()]);
+    if (oldHash !== storedHash) { toast('Current password is incorrect.'); return; }
+    localStorage.setItem('rd_admin_pw_hash', await sha256(nw));
+    localStorage.removeItem('rd_admin_pw'); // remove any old plain-text entry
+    toast('Password updated ✓');
+    ['oldPw','newPw','confirmPw'].forEach(id => document.getElementById(id).value = '');
+}
+
+/* OTP countdown timer */
+let _timerInterval = null;
+function startOtpTimer() {
+    stopOtpTimer();
+    function tick() {
+        const rem = 30 - (Math.floor(Date.now() / 1000) % 30);
+        const el  = document.getElementById('otpTimer');
+        if (el) el.textContent = rem + 's';
+    }
+    tick();
+    _timerInterval = setInterval(tick, 1000);
+}
+function stopOtpTimer() { if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; } }
+
+/* ================================================================
+   MFA SETUP / DISABLE (in Settings)
+================================================================ */
+let _setupSecret = null;
+
+function renderMFASettings() {
+    const enabled = isMFAEnabled();
+    const statusRow  = document.getElementById('mfaStatusRow');
+    const icon       = document.getElementById('mfaStatusIcon');
+    const label      = document.getElementById('mfaStatusLabel');
+    const desc       = document.getElementById('mfaStatusDesc');
+    const enableSec  = document.getElementById('mfaEnableSection');
+    const setupSec   = document.getElementById('mfaSetupSection');
+    const disableSec = document.getElementById('mfaDisableSection');
+
+    if (enabled) {
+        statusRow.className = 'mfa-status-row enabled';
+        icon.textContent  = '🔐';
+        label.textContent = 'MFA Enabled';
+        desc.textContent  = 'Your account requires a one-time code each time you sign in.';
+        enableSec.style.display  = 'none';
+        setupSec.style.display   = 'none';
+        disableSec.style.display = 'block';
+    } else {
+        statusRow.className = 'mfa-status-row disabled';
+        icon.textContent  = '🔓';
+        label.textContent = 'MFA Disabled';
+        desc.textContent  = 'Your account is protected by password only.';
+        enableSec.style.display  = 'block';
+        setupSec.style.display   = 'none';
+        disableSec.style.display = 'none';
+    }
+}
+
+function startMFASetup() {
+    _setupSecret = generateSecret();
+    const issuer  = 'RhythmDancers';
+    const account = 'Admin';
+    const otpUri  = `otpauth://totp/${encodeURIComponent(issuer)}:${encodeURIComponent(account)}?secret=${_setupSecret}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=30`;
+
+    // Render QR code
+    const qrEl = document.getElementById('qrContainer');
+    qrEl.innerHTML = '';
+    new QRCode(qrEl, { text: otpUri, width: 180, height: 180, colorDark: '#000', colorLight: '#fff', correctLevel: QRCode.CorrectLevel.M });
+
+    document.getElementById('secretDisplay').textContent = _setupSecret;
+    document.getElementById('setupOtp').value = '';
+    document.getElementById('setupErr').style.display = 'none';
+
+    document.getElementById('mfaEnableSection').style.display = 'none';
+    document.getElementById('mfaSetupSection').style.display  = 'block';
+    document.getElementById('setupOtp').focus();
+}
+
+async function confirmMFASetup() {
+    const code  = document.getElementById('setupOtp').value.trim();
+    const valid = await verifyTOTP(_setupSecret, code);
+    if (!valid) {
+        document.getElementById('setupErr').style.display = 'block';
+        document.getElementById('setupOtp').value = '';
+        document.getElementById('setupOtp').focus();
+        return;
+    }
+    localStorage.setItem('rd_mfa_secret', _setupSecret);
+    _setupSecret = null;
+    document.getElementById('mfaNavBadge').style.display = 'inline-flex';
+    renderMFASettings();
+    toast('MFA enabled! Your account is now protected with two-factor auth ✓');
+}
+
+function cancelMFASetup() {
+    _setupSecret = null;
+    document.getElementById('mfaSetupSection').style.display = 'none';
+    document.getElementById('mfaEnableSection').style.display = 'block';
+}
+
+async function disableMFA() {
+    const code   = document.getElementById('disableOtp').value.trim();
+    const secret = getMFASecret();
+    const valid  = await verifyTOTP(secret, code);
+    if (!valid) {
+        document.getElementById('disableErr').style.display = 'block';
+        document.getElementById('disableOtp').value = '';
+        return;
+    }
+    localStorage.removeItem('rd_mfa_secret');
+    document.getElementById('mfaNavBadge').style.display = 'none';
+    document.getElementById('disableErr').style.display  = 'none';
+    document.getElementById('disableOtp').value = '';
+    renderMFASettings();
+    toast('MFA disabled.');
+}
+
+function copySecret() {
+    const s = document.getElementById('secretDisplay').textContent;
+    navigator.clipboard.writeText(s).then(() => toast('Secret key copied ✓'));
+}
+
+/* ================================================================
+   DATA HELPERS
+================================================================ */
+const DEFAULT_EVENTS = [
+    { id:1, name:'Carnegie All Indian Dance Festival', date:'2025-07-05', loc:'Carnegie Hall, New York, NY', time:'', desc:'A prestigious celebration of Indian dance traditions on a national stage.' },
+    { id:2, name:'India Day Parade', date:'2025-08-15', loc:'New York & New Jersey', time:'', desc:"Join us as Rhythm Dancers celebrates India's Independence Day with vibrant performances." }
+];
+const DEFAULT_GALLERY = [];
+
+function ld(key, def) { try { const s=localStorage.getItem(key); return s?JSON.parse(s):def; } catch{return def;} }
+function sv(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+/* ================================================================
+   INIT
+================================================================ */
+function initAdmin() {
+    document.getElementById('dashDate').textContent = new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    updateDashboard();
+    renderEvTable();
+    renderGallery('photos');
+    renderMFASettings();
+}
+
+/* Auto-login if session already exists */
+if (sessionStorage.getItem('rd_authed') === '1') {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('adminShell').style.display  = 'block';
+    if (isMFAEnabled()) document.getElementById('mfaNavBadge').style.display = 'inline-flex';
+    document.addEventListener('DOMContentLoaded', initAdmin);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('pwInput').addEventListener('keydown', e => { if(e.key==='Enter') login(); });
+});
+
+/* ================================================================
+   SECTIONS
+================================================================ */
+function showSection(id) {
+    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.sidebar-item').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + id).classList.add('active');
+    document.querySelector(`[data-s="${id}"]`).classList.add('active');
+    if (id === 'dashboard') updateDashboard();
+    if (id === 'events')    renderEvTable();
+    if (id === 'gallery')   renderGallery(activeGTab);
+    if (id === 'settings')  renderMFASettings();
+}
+
+/* ================================================================
+   DASHBOARD
+================================================================ */
+function updateDashboard() {
+    const events  = ld('rd_events', DEFAULT_EVENTS);
+    const gallery = ld('rd_gallery', DEFAULT_GALLERY);
+    document.getElementById('statEvents').textContent = events.length;
+    document.getElementById('statPhotos').textContent = gallery.filter(i=>i.type==='photo').length;
+    document.getElementById('statVideos').textContent = gallery.filter(i=>i.type==='video').length;
+    const next = events.sort((a,b)=>new Date(a.date)-new Date(b.date))[0];
+    document.getElementById('nextEvent').innerHTML = next
+        ? `<strong style="color:var(--text)">${next.name}</strong><br>${fmtDate(next.date)} · ${next.loc}`
+        : '<span style="color:var(--text-dim)">No upcoming events.</span>';
+}
+
+/* ================================================================
+   EVENTS
+================================================================ */
+let evFormOpen = false;
+function openEvForm()  { document.getElementById('evForm').style.display='block'; evFormOpen=true; }
+function closeEvForm() { document.getElementById('evForm').style.display='none';  evFormOpen=false; }
+
+function renderEvTable() {
+    const events = ld('rd_events', DEFAULT_EVENTS).sort((a,b)=>new Date(a.date)-new Date(b.date));
+    const body   = document.getElementById('evBody');
+    if (!events.length) {
+        body.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-dim);padding:2rem">No events yet.</td></tr>';
+        return;
+    }
+    body.innerHTML = events.map(e => `<tr>
+        <td>${e.name}</td>
+        <td><span class="badge badge-gold">${fmtDate(e.date)}</span></td>
+        <td>${e.loc}</td>
+        <td><button class="btn btn-danger btn-sm" onclick="delEvent(${e.id})">Remove</button></td>
+    </tr>`).join('');
+}
+
+function addEvent() {
+    const name = document.getElementById('evName').value.trim();
+    const date = document.getElementById('evDate').value;
+    const loc  = document.getElementById('evLoc').value.trim();
+    const time = document.getElementById('evTime').value.trim();
+    const desc = document.getElementById('evDesc').value.trim();
+    if (!name||!date||!loc) { toast('Name, date, and location are required.'); return; }
+    const events = ld('rd_events', DEFAULT_EVENTS);
+    events.push({ id:Date.now(), name, date, loc, time, desc });
+    sv('rd_events', events);
+    closeEvForm();
+    renderEvTable();
+    updateDashboard();
+    toast('Event added ✓');
+    ['evName','evDate','evLoc','evTime','evDesc'].forEach(id=>document.getElementById(id).value='');
+}
+
+function delEvent(id) {
+    if (!confirm('Remove this event?')) return;
+    sv('rd_events', ld('rd_events', DEFAULT_EVENTS).filter(e=>e.id!==id));
+    renderEvTable(); updateDashboard(); toast('Event removed.');
+}
+
+function fmtDate(ds) {
+    return new Date(ds+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}
+
+/* ================================================================
+   GALLERY
+================================================================ */
+let activeGTab = 'photos';
+function showGTab(tab) {
+    activeGTab = tab;
+    ['photos','videos'].forEach(t => {
+        const btn = document.getElementById('gTab-'+t);
+        btn.style.borderBottomColor = t===tab ? 'var(--gold-light)' : 'transparent';
+        btn.style.color             = t===tab ? 'var(--gold-light)' : 'var(--text-muted)';
+    });
+    document.getElementById('photoForm').style.display = tab==='photos' ? 'block' : 'none';
+    document.getElementById('videoForm').style.display = tab==='videos' ? 'block' : 'none';
+    renderGallery(tab);
+}
+
+function renderGallery(tab) {
+    const items = ld('rd_gallery', DEFAULT_GALLERY).filter(i=>i.type===(tab==='photos'?'photo':'video'));
+    const grid  = document.getElementById('thumbGrid');
+    const empty = document.getElementById('emptyGallery');
+    if (!items.length) { grid.innerHTML=''; empty.style.display='block'; return; }
+    empty.style.display = 'none';
+    grid.innerHTML = items.map(item => {
+        const preview = item.type==='photo'
+            ? (item.url ? `<img src="${item.url}" alt="${item.caption}" onerror="this.style.display='none'">` : '<div class="thumb-placeholder">🖼️</div>')
+            : '<div class="thumb-placeholder">🎬</div>';
+        return `<div>
+            <div class="thumb">${preview}
+                <div class="thumb-overlay"><button class="btn btn-danger btn-sm" onclick="delGItem(${item.id})">Remove</button></div>
+            </div>
+            <div class="thumb-label">${item.caption||'(no caption)'}</div>
+        </div>`;
+    }).join('');
+}
+
+function addPhoto() {
+    const url     = document.getElementById('photoUrl').value.trim();
+    const caption = document.getElementById('photoCaption').value.trim();
+    if (!url) { toast('Please provide an image URL.'); return; }
+    const g = ld('rd_gallery', DEFAULT_GALLERY);
+    g.push({id:Date.now(),type:'photo',url,caption});
+    sv('rd_gallery',g); renderGallery('photos'); updateDashboard(); toast('Photo added ✓');
+    document.getElementById('photoUrl').value=''; document.getElementById('photoCaption').value='';
+}
+function addVideo() {
+    const url     = document.getElementById('videoUrl').value.trim();
+    const caption = document.getElementById('videoCaption').value.trim();
+    if (!url) { toast('Please provide a YouTube URL.'); return; }
+    const g = ld('rd_gallery', DEFAULT_GALLERY);
+    g.push({id:Date.now(),type:'video',url,caption});
+    sv('rd_gallery',g); renderGallery('videos'); updateDashboard(); toast('Video added ✓');
+    document.getElementById('videoUrl').value=''; document.getElementById('videoCaption').value='';
+}
+function delGItem(id) {
+    if (!confirm('Remove this item?')) return;
+    sv('rd_gallery', ld('rd_gallery', DEFAULT_GALLERY).filter(i=>i.id!==id));
+    renderGallery(activeGTab); updateDashboard(); toast('Removed.');
+}
+
+/* ================================================================
+   SETTINGS — DATA
+================================================================ */
+function exportData() {
+    const data = { events:ld('rd_events',DEFAULT_EVENTS), gallery:ld('rd_gallery',DEFAULT_GALLERY) };
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    a.download = 'rhythmdancers-data.json'; a.click(); toast('Data exported ✓');
+}
+function clearAll() {
+    if (!confirm('This will permanently delete all events and gallery items. Are you sure?')) return;
+    ['rd_events','rd_gallery'].forEach(k=>localStorage.removeItem(k));
+    updateDashboard(); renderEvTable(); renderGallery(activeGTab); toast('All data cleared.');
+}
+
+/* ================================================================
+   TOAST
+================================================================ */
+function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    setTimeout(()=>el.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
